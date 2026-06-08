@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fight Simulation — Matheus Rocha × Lucas Boyka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;1,14..32,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <svg class="nav-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M8 1L14.928 5V11L8 15L1.072 11V5L8 1Z" stroke="#0071E3" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+        <span class="nav-name">Fight Simulation</span>
+      </div>
+      <div class="nav-links">
+        <a href="#overview"    class="nav-link">Visão Geral</a>
+        <a href="#methods"     class="nav-link">Métodos</a>
+        <a href="#rounds"      class="nav-link">Rounds</a>
+        <a href="#plans"       class="nav-link">Planos</a>
+        <a href="#insights"    class="nav-link">Insights</a>
+      </div>
+      <div class="nav-end">
+        <span class="nav-pill">100 Iterações</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+
+      <p class="hero-eyebrow reveal">Simulação Preditiva &nbsp;·&nbsp; The Simulator v1.1 &nbsp;·&nbsp; 08 Jun 2026</p>
+
+      <div class="matchup reveal-up">
+        <div class="fighter fighter-a">
+          <span class="fighter-role">Lutador A</span>
+          <h1 class="fighter-name" id="name-a">—</h1>
+          <p class="fighter-record" id="record-a">—</p>
+          <div class="fighter-tags" id="tags-a"></div>
+        </div>
+
+        <div class="vs-col">
+          <span class="vs-label">VS</span>
+          <div class="prob-block">
+            <div class="prob-nums">
+              <span class="prob-value blue-val" id="pct-a">—</span>
+              <span class="prob-dash">—</span>
+              <span class="prob-value red-val"  id="pct-b">—</span>
+            </div>
+            <div class="prob-track">
+              <div class="prob-fill fill-blue" id="bar-a"></div>
+              <div class="prob-fill fill-red"  id="bar-b"></div>
+            </div>
+            <p class="prob-ci" id="ci">IC 95%: —</p>
+          </div>
+        </div>
+
+        <div class="fighter fighter-b">
+          <span class="fighter-role">Oponente</span>
+          <h1 class="fighter-name" id="name-b">—</h1>
+          <p class="fighter-record" id="record-b">—</p>
+          <div class="fighter-tags" id="tags-b"></div>
+        </div>
+      </div>
+
+      <p class="hero-note reveal" id="hero-note">—</p>
+    </div>
+  </section>
+
+  <main class="main">
+
+    <!-- OVERVIEW -->
+    <section class="section" id="overview">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 class="section-title">Visão Geral da Simulação</h2>
+          <p class="section-sub">100 iterações com variáveis aleatórias dentro dos intervalos de confiança dos dados coletados</p>
+        </header>
+        <div class="stats-grid" id="stats-grid"></div>
+      </div>
+    </section>
+
+    <!-- METHODS -->
+    <section class="section" id="methods">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 class="section-title">Distribuição por Método</h2>
+          <p class="section-sub">Como cada lutador vence e perde nas 100 simulações</p>
+        </header>
+        <div class="methods-layout">
+          <div class="methods-col">
+            <p class="col-label blue-label reveal">Matheus &ldquo;Sniper&rdquo; Rocha</p>
+            <div id="methods-a"></div>
+          </div>
+          <div class="methods-sep"></div>
+          <div class="methods-col">
+            <p class="col-label red-label reveal">Lucas &ldquo;Boyka&rdquo; de Araujo</p>
+            <div id="methods-b"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROUNDS -->
+    <section class="section" id="rounds">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 class="section-title">Distribuição por Round</h2>
+          <p class="section-sub">Quando as lutas terminam e quem domina cada fase da luta</p>
+        </header>
+        <div class="rounds-grid" id="rounds-grid"></div>
+      </div>
+    </section>
+
+    <!-- PLANS -->
+    <section class="section" id="plans">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 class="section-title">Performance por Plano</h2>
+          <p class="section-sub">Eficácia dos três planos estratégicos quando ativados nas simulações</p>
+        </header>
+        <div class="plans-grid" id="plans-grid"></div>
+      </div>
+    </section>
+
+    <!-- CORRELATIONS -->
+    <section class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 class="section-title">Correlações Identificadas</h2>
+          <p class="section-sub">Variáveis com maior impacto estatístico no resultado final das simulações</p>
+        </header>
+        <div class="corr-list" id="corr-list"></div>
+      </div>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section class="section" id="insights">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 class="section-title">Top 5 Insights</h2>
+          <p class="section-sub">Descobertas com implicações práticas e diretas para o corner e o camp</p>
+        </header>
+        <div class="insights-list" id="insights-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+          <path d="M8 1L14.928 5V11L8 15L1.072 11V5L8 1Z" stroke="#0071E3" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+        MMIA Fight Simulation
+      </span>
+      <span class="footer-note">The Simulator v1.1 &nbsp;·&nbsp; 100 iterações &nbsp;·&nbsp; 08/06/2026 &nbsp;·&nbsp; Opensquad v1.1.0</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
