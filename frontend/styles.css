@@ -629,6 +629,128 @@ pre .number  { color: var(--yellow); }
 .footer-brand { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
 .footer-note { font-size: 12px; color: var(--text-4); max-width: 400px; }
 
+/* ---- FIGHT HISTORY ---- */
+.history-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 900px) { .history-grid { grid-template-columns: 1fr; } }
+
+.history-col {
+  background: var(--bg-3);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.history-col-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.history-col-header.blue-header { background: rgba(0,82,255,0.08); }
+.history-col-header.red-header  { background: rgba(255,77,77,0.06); }
+.history-fighter-name { font-size: 14px; font-weight: 700; }
+.history-record {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: var(--bg-2);
+  color: var(--text-2);
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.history-table thead th {
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-4);
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--border);
+}
+.history-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.1s;
+}
+.history-table tbody tr:last-child { border-bottom: none; }
+.history-table tbody tr:hover { background: rgba(255,255,255,0.02); }
+.history-table td {
+  padding: 9px 10px;
+  color: var(--text-2);
+  vertical-align: middle;
+}
+.td-name   { font-weight: 600; color: var(--text); max-width: 130px; }
+.td-method { color: var(--text-3); font-size: 11px; max-width: 130px; }
+.td-rd     { font-weight: 600; color: var(--text-3); width: 28px; text-align: center; }
+.td-event  { color: var(--text-4); font-size: 11px; max-width: 120px; }
+.td-date   { color: var(--text-4); font-size: 11px; white-space: nowrap; }
+
+.result-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 20px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.result-badge.win  { background: var(--green-soft); color: var(--green); }
+.result-badge.loss { background: var(--red-soft);   color: var(--red); }
+.result-badge.draw { background: var(--yellow-soft);color: var(--yellow); }
+
+/* ---- WIN PROBABILITY BAR ---- */
+.win-prob-block { width: 100%; }
+.prob-bar-wrap {
+  display: flex;
+  height: 6px;
+  border-radius: 100px;
+  overflow: hidden;
+  background: var(--bg-3);
+  gap: 1px;
+}
+.prob-bar { height: 100%; transition: width 0.6s cubic-bezier(0.4,0,0.2,1); }
+.blue-prob { background: var(--blue); border-radius: 100px 0 0 100px; }
+.red-prob  { background: var(--red);  border-radius: 0 100px 100px 0; }
+.prob-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+.prob-lbl  { font-size: 12px; font-weight: 700; }
+.blue-lbl  { color: var(--blue-light); }
+.red-lbl   { color: var(--red); }
+
+/* ---- NAV BADGE ---- */
+.nav-badge {
+  font-size: 12px;
+  color: var(--text-4);
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-weight: 500;
+}
+
+/* ---- METRICS LEGEND ---- */
+.metrics-legend {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 16px;
+  margin-top: -12px;
+}
+.legend-item { font-size: 13px; font-weight: 600; }
+
 /* ---- ANIMATIONS ---- */
 @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
 .section { animation: fadeUp 0.4s ease both; }

@@ -1,0 +1,266 @@
+{
+  "gameplan_metadata": {
+    "analyst": "the-gameplan",
+    "timestamp": "2026-06-08T18:10:00Z",
+    "fighter": "Matheus 'Sniper' Rocha",
+    "opponent": "Lucas 'Boyka' de Araujo",
+    "fight_rounds": 3,
+    "context": "STRIKER vs STRIKER. Nenhum perigo de grappling de nenhum lado. A luta é pura — striking game. Boyka especializado em leg kicks (escola Pedro Rizzo). Matheus tem vantagem de reach (1.85m), queixo superior, cardio validado em 3 rounds. Boyka 0 vitórias em decisão, Matheus 2 vitórias em decisão.",
+    "data_sources": ["fighter-metrics.json v1 (Boyka)", "analise-completa-lutadores.md"],
+    "overall_probability": {
+      "rocha": 0.68,
+      "boyka": 0.32
+    }
+  },
+
+  "strategic_framework": {
+    "core_thesis": "Esta é uma luta de distância: quem controlar a distância controla a luta. Matheus tem reach superior — deve lutar a jab range, onde Boyka não pode estabelecer seus leg kicks. Se Boyka fechar a distância, os leg kicks chegam. Se Matheus mantiver a distância longa, Boyka não consegue jogar o jogo dele.",
+    "matheus_win_conditions": [
+      "Manter a distância longa com jab — nunca deixar Boyka estabelecer medium distance",
+      "Checar os primeiros leg kicks com precisão — quebrar o ritmo de Boyka antes de ele acumular dano",
+      "Usar o reach para atingir Boyka antes que ele chegue na range de leg kick",
+      "Chegar ao R3 — Boyka não tem histórico de competir em R3 e perdeu sua única tentativa"
+    ],
+    "boyka_win_conditions_to_deny": [
+      "Não ficar parado a medium distance (range ideal do leg kick)",
+      "Não deixar Boyka acumular 3+ leg kicks unchecked no mesmo round",
+      "Não entrar em panic mode se um leg kick conectar — responder com jab imediato",
+      "Não abrir mão da movimentação lateral em nenhum momento"
+    ],
+    "defining_variable": "Os primeiros 90 segundos do R1 — se Matheus estabelece range control COM check defensivo, o padrão de luta está definido. Se Boyka conecta 2+ leg kicks nessa janela, o momentum muda."
+  },
+
+  "plans": {
+    "plan_a": {
+      "name": "Plano A — Jab Control & Distance",
+      "label": "Controlar range com jab, neutralizar leg kicks, vencer por KO ou decisão",
+      "activation": "DEFAULT — executar do sino inicial",
+      "activation_trigger": "Situação padrão — Matheus consegue manter range longa ou média-longa com o jab",
+      "probability_if_executed": 0.82,
+      "core_principle": "Matheus tem 1.85m de envergadura contra Boyka estimado ~1.75m. No jab range, Matheus conecta ANTES de Boyka chegar. O jab de Matheus nocauteou Adriano Santos — é uma arma de finalização, não só de controle. O gameplan é: lutar de longe, marcar pontos, procurar o jab KO quando o abridor aparecer.",
+      "tactical_instructions": {
+        "opening_range": "Sair do corner e imediatamente circular para o lado direito de Boyka (se ortodoxo: afasta do power leg kick). Jab nos primeiros 10 segundos para estabelecer range antes de Boyka encontrar o ritmo.",
+        "jab_as_primary": "O jab tem função dupla: (1) scoring e acúmulo de pontos, (2) interruptor de timing — um jab bem cronometrado interrompe o step-in de Boyka antes de ele concluir o leg kick. Usar jab como ferramenta ofensiva E defensiva.",
+        "leg_kick_check": "Para cada leg kick tentado por Boyka: levantar o joelho do lado da perna dianteira (tijolo). O choque shin-on-knee machuca Boyka. Após check bem-sucedido: IMEDIATAMENTE counter com jab estendido enquanto Boyka perde equilíbrio.",
+        "distance_control": "Nunca ficar parado. Movement em duas direções: circular para os lados (esquerda e direita), nunca recuar em linha reta. Manter 1.5-2m de distância consistentemente. Se Boyka fechar: jab para criar separação, então resetar a distância.",
+        "primary_combinations": [
+          {
+            "sequence": "jab → cross",
+            "when": "Boyka avança em linha reta — pegar no passo",
+            "note": "Combinação base. Cross vai ao queixo de Boyka quando ele entra — queixo documentado como vulnerável"
+          },
+          {
+            "sequence": "jab → jab → cross",
+            "when": "Boyka mantém guarda alta e não abre espaço",
+            "note": "Double jab cria abertura, third strike é power shot"
+          },
+          {
+            "sequence": "check (tijolo) → jab imediato → cross",
+            "when": "Boyka tenta leg kick — reação automática após check",
+            "note": "SEQUÊNCIA MAIS IMPORTANTE desta luta. Drill intensivo pre-fight. O jab após check pega Boyka em desequilíbrio."
+          },
+          {
+            "sequence": "jab → step back → overhand right",
+            "when": "Boyka persegue após jab — carrega o passo de entrada",
+            "note": "Boyka tem padrão de follow-through após jab — o overhand pega na linha do chin"
+          }
+        ],
+        "footwork": "Movimento circular CONSTANTE — nunca parar por mais de 1 segundo. Circular para o lado direito de Boyka afasta do leg kick de poder. Pivot após cada combinação para não ficar na linha de resposta.",
+        "r1_pace": "Alto mas controlado. Não blitzar — o jab sustentado é mais eficaz que explosão de 30 segundos. Estabelecer ritmo de trabalho que Boyka não consiga igualar sem gastar mais energia."
+      },
+      "finish_sequence": {
+        "setup": "Double jab para elevar guarda de Boyka → step lateral → cross direto ao queixo enquanto guarda sobe → hook esquerdo se Boyka cobre o cross",
+        "primary_finish_window": "R1 após check de leg kick: Boyka perde equilíbrio → counter jab extendido ao queixo (EXATAMENTE como o KO vs Adriano Santos). Este é o 'Sniper moment'.",
+        "secondary_finish_window": "R2 se Boyka está winded, mãos baixas. Volume de socos ao corpo e cabeça."
+      }
+    },
+
+    "plan_b": {
+      "name": "Plano B — Leg Kick Damage Control",
+      "label": "Boyka conectou leg kicks cedo — adaptar posição, continuar na luta",
+      "activation": "Boyka conecta 2+ leg kicks unchecked no R1 e Matheus sente o dano",
+      "activation_trigger": "Dois leg kicks não-checados OU perna dianteira significativamente comprometida",
+      "probability_if_executed": 0.50,
+      "core_principle": "Um leg kick não é o fim. Boyka precisa de acúmulo — ele quer conectar 5-6 kicks antes de finalizar. Se Matheus absorveu 2 kicks mas ainda está móvel, o game ainda está em aberto. A adaptação é: mudar stance para orthodox/southpaw switch para tirar a perna dianteira da linha de fire, E forçar a luta para dentro (punch exchange) onde Matheus tem chinelo e poder superiores.",
+      "tactical_instructions": {
+        "stance_switch": "Se perna dianteira (esquerda) está comprometida: mudar para southpaw temporariamente — avança a perna direita como dianteira, tirando o alvo principal de Boyka. Não precisa ser fluente em southpaw — apenas movimentação básica com perna saudável à frente.",
+        "closing_distance": "Ir para dentro em vez de recuar — Boyka perde o ângulo do leg kick quando Matheus está body-to-body. Em inside range: ganchos curtos ao fígado e cabeça. Boyka PREFERE medium distance — tirar isso é a estratégia B.",
+        "chin_defense": "Em inside range, queixo baixo, ombros altos. Boyka tentará socos — Matheus demonstrou chin durável (SFT 56, nunca parado antes de LFA 151 que foi oposição muito superior). Trocar punches neste estado de leg damage ainda é território favorável.",
+        "mental_resilience": "Leg kicks doem mas não derrubam imediatamente. Boyka PRECISA de acumulação. Cada round que passa sem TKO = Boyka gastando energia e saindo do plano. Se Matheus aguenta R1 com dano de leg, R2 pode ser counter-attack territory.",
+        "target_chin": "Com perna comprometida e em inside range: QUALQUER abertura no queixo de Boyka é a oportunidade. Boyka foi parado 2x por socos. Matheus tem poder de KO com jab e cross. Um punch limpo encerra a luta independente de dano de leg."
+      }
+    },
+
+    "plan_c": {
+      "name": "Plano C — R3 Territory",
+      "label": "Luta chega ao R3 sem finalização — dominar o round que Boyka não conhece",
+      "activation": "Sino do R3 sem stoppage",
+      "activation_trigger": "R3 começa",
+      "probability_if_executed": 0.87,
+      "core_principle": "Lucas Boyka tem 0 vitórias em lutas de 3 rounds. Sua única R3 foi uma derrota por Split Decision vs Taffarel Brasil — que controlou o pace exatamente como Matheus fará. Se chegou ao R3, Matheus JÁ está vencendo a luta. R3 é território de Matheus, desconhecido para Boyka.",
+      "tactical_instructions": {
+        "immediate_pressure": "Sair do corner no R3 com pressão imediata. Não esperar — ir ao encontro de Boyka. Ele não conhece esse territory. A iniciativa psicológica é de Matheus.",
+        "volume_striking": "R3 = volume máximo. Jabs contínuos, combinations, body work. Boyka sem experiência em R3 significa: condicionamento físico não-testado, estratégia de corner não-calibrada para R3, psicologia de 'não deveria estar aqui'.",
+        "push_the_pace": "Não dar descanso. Boyka perdeu todos os rounds de sua única decisão (vs Taffarel). Se Matheus empurra o ritmo, o padrão tende a se repetir.",
+        "late_finish": "Minuto 3-5 do R3 é o window de stoppage por volume. Se Boyka ainda tem guarda baixa e passo lento, pressionar para a grade e trabalhar combinations ao corpo e cabeça. Referee stoppage por volume de punição.",
+        "protect_lead": "Se Matheus está claramente à frente: educated jabbing, não arriscar. Garantir a decisão — é vitória igualmente válida."
+      }
+    }
+  },
+
+  "specific_counters": [
+    {
+      "opponent_habit": "Boyka abre R1 com leg kick imediato (<60s)",
+      "habit_confidence": 0.88,
+      "habit_description": "Ambas as vitórias por TKO leg kick (vs Thiago Costa Spartacus 17, vs Lucas Escobar MAC 16) iniciaram com leg kick attack nos primeiros 60 segundos de R1. Padrão claro: ele sai do corner com a perna como primeira arma.",
+      "counter_cue": "Sino toca → Boyka avança levantando levemente o quadril → perna dianteira levanta ligeiramente antes do kick",
+      "counter_action": "Levantar joelho dianteiro imediatamente (tijolo/check). Não esperar o kick completar. O contato shin-on-knee é a defesa E o ataque — IMEDIATAMENTE seguir com jab extendido ao rosto de Boyka enquanto ele está em desequilíbrio.",
+      "timing": "R1, dos primeiros 10 segundos ao minuto 2:00",
+      "priority": "CRITICAL"
+    },
+    {
+      "opponent_habit": "Entry sequence: step-in → leg kick → punch combination",
+      "habit_confidence": 0.79,
+      "habit_description": "Boyka usa leg kick para comprometer mobilidade, então segue com punches ao rosto/corpo. A sequência típica: passo de aproximação → leg kick → hook ou cross. Se Matheus absorve o kick sem resposta, o punch encontra guarda incompleta.",
+      "counter_cue": "Boyka passo de entrada (step in) com peso no leg kick side",
+      "counter_action": "Circular para o lado OPOSTO da perna de chute enquanto ele entra. Evita o kick E posiciona Matheus no blind side de Boyka. Cross ao rosto enquanto Boyka ainda está em follow-through.",
+      "timing": "Qualquer round — padrão constante",
+      "priority": "HIGH"
+    },
+    {
+      "opponent_habit": "Pursuing after landing — forward aggression sem reset",
+      "habit_confidence": 0.72,
+      "habit_description": "Quando Boyka conecta um leg kick, ele imediatamente avança para pressionar e conectar mais. Não reseta — carrega o momentum. Isso abre o queixo.",
+      "counter_cue": "Leg kick conectou → Boyka avança imediatamente → cabeça levemente forward/chin up por momento",
+      "counter_action": "STEP BACK → immediate jab estendido. O passo para trás cria a distância de jab exata. O jab encontra Boyka avançando — mesma mecânica do KO de Adriano Santos (Boyka avançando para o jab).",
+      "timing": "Imediatamente após qualquer leg kick de Boyka — janela de 0.5-1 segundo",
+      "priority": "CRITICAL"
+    },
+    {
+      "opponent_habit": "Chin exposure when setting up leg kick",
+      "habit_confidence": 0.65,
+      "habit_description": "Para executar um leg kick com potência, Boyka levanta levemente o ombro ipsilateral e o queixo sobe por fração de segundo durante o setup. Strikers técnicos exploram esta janela.",
+      "counter_cue": "Shoulder raises → queixo sobe → shin começa a elevar",
+      "counter_action": "Jab direto ao queixo no exato momento do setup. Não esperar o kick completar — interromper com jab antes do impacto. Timing extremamente difícil mas possível com drilling específico.",
+      "timing": "R1-R2 — mais previsível quando Boyka é fresco e no ritmo",
+      "priority": "MEDIUM"
+    },
+    {
+      "opponent_habit": "R3 desperation — se chegou ao R3 sem finish",
+      "habit_confidence": 0.68,
+      "habit_description": "Boyka perdeu sua única luta de 3 rounds — ele sabe que decisão não é seu território. No R3, se perdendo nos pontos, sua frequência de leg kicks AUMENTA mas com menor precisão técnica (padrão de Taffarel loss: mais attacks, menos eficazes).",
+      "counter_cue": "R3 começa → Boyka urgente, tentando leg kicks de maior distância",
+      "counter_action": "R3 é território de Matheus — não reagir aos kicks com urgência. Calm counter-jab. Volume de strikes para o scorecard. Cada resposta calma ao panicking Boyka consome energia dele.",
+      "timing": "R3, especialmente minutos 2-5",
+      "priority": "MEDIUM"
+    }
+  ],
+
+  "round_breakdown": [
+    {
+      "round": 1,
+      "label": "Round 1 — Estabelecer Check Defense e Range Control",
+      "mindset": "R1 é o round de Boyka — é onde 7 de 9 lutas dele terminaram. Matheus deve sobreviver e executar R1 com o gameplan intacto. Não precisa KO em R1 — precisa CHECAR os leg kicks e marcar com jab.",
+      "opening_60_seconds": {
+        "priority": "Leg kick check readiness — CRÍTICO",
+        "actions": [
+          "Circular imediatamente para o lado direito de Boyka ao sair do corner",
+          "Jab nos primeiros 5 segundos para estabelecer range antes de Boyka entrar",
+          "Perna dianteira LEVANTADA na ponta do pé — pronta para check (não flat-footed)",
+          "BOYKA VAI ATACAR COM LEG KICK EM <60 SEGUNDOS — isso é CERTO"
+        ],
+        "cue_to_watch": "Step in de Boyka + elevação do quadril = leg kick iminente = levantar joelho imediatamente"
+      },
+      "main_phase_60s_to_end": {
+        "priority": "Check + Counter rhythm",
+        "actions": [
+          "Cada leg kick tentado = check → jab (automatizar esta sequência no camp)",
+          "Jab contínuo para manter Boyka na long range",
+          "Circular — nunca ficar parado por mais de 2 segundos",
+          "Procurar momento pós-check: jab extendido ao queixo"
+        ],
+        "finish_opportunity": "Pós-check em R1 é o maior momento de KO desta luta. Boyka em desequilíbrio + queixo exposto + Matheus já com jab em movimento = SNIPER MOMENT."
+      },
+      "corner_instruction_end_r1": "Quantos kicks ele está checando? Se >50% checados: perfeito, continuar. Se <50%: devemos focar na circular movement para tirar o ângulo. Próximo round: mais lateral movement. Ele está cansado? Cardio de Boyka é interrogação — olhar para sinais de respiração pesada."
+    },
+    {
+      "round": 2,
+      "label": "Round 2 — Capitalizar ou Adaptar",
+      "mindset": "Se R1 foi bom: Boyka já não finalizou — ele está fora do script. O dano cumulativo dos checks está na perna dele (shin machucado). R2 é onde Matheus aumenta o volume e busca o finish. Se R1 foi ruim: Plano B ativo — inside game.",
+      "opening_60_seconds": {
+        "priority": "Avaliar estado de Boyka e continuar o plano",
+        "actions": [
+          "Observar respiração de Boyka — como está o cardio dele?",
+          "Verificar se ele está andando diferente (perna de chute doendo dos checks)",
+          "Se Boyka está winded: PRESSIONAR imediatamente — volume de jabs",
+          "Se Boyka ainda fresco: continuar Plano A, mais patient"
+        ],
+        "cue_to_watch": "Boyka mãos baixas + passo mais lento = window de volume attack"
+      },
+      "main_phase": {
+        "priority": "Aumentar volume, body work, procurar finish",
+        "actions": [
+          "Adicionar body shots: hook esquerdo ao fígado quando Boyka abre o ângulo",
+          "Aumentar frequência de jab — Boyka em R2 pode estar entrando em território desconhecido",
+          "Leg kick checks continuam — não relaxar a defesa",
+          "Se Boyka ainda ativo: reconhecer e não forçar o KO desnecessariamente"
+        ],
+        "finish_opportunity": "Minuto 2-3 de R2 se Boyka breathing heavy. Pressionar para a grade, work combinations. Jab ao rosto + cross + hook ao fígado. Buscar referee stoppage por punição cumulativa."
+      },
+      "corner_instruction_end_r2": "[Se ganhando] Você está na frente. R3 é seu — Boyka nunca venceu em decisão. Continue o mesmo gameplan. Mais body work. [Se empatado] Você precisa de R3 ativo. Volume é a resposta. Push the pace. [Se perdendo] Plano B — ir para inside range, trocar punches onde você tem chin advantage."
+    },
+    {
+      "round": 3,
+      "label": "Round 3 — O Round que Boyka Não Conhece",
+      "mindset": "Boyka perdeu sua única luta de 3 rounds. Ele está em território desconhecido. Matheus SFT 56 venceu 3 rounds por DU — ele CONHECE este round. A vantagem psicológica é de Matheus.",
+      "opening_60_seconds": {
+        "priority": "Presença dominante — não coasting",
+        "actions": [
+          "Sair do corner com pressão IMEDIATA — não esperar Boyka iniciar",
+          "Volume de jabs nos primeiros 30 segundos para estabelecer o tom",
+          "Boyka pode tentar leg kicks mais urgentes — checks ainda ativas",
+          "Psicologia: Matheus está em casa no R3, Boyka não"
+        ],
+        "cue_to_watch": "Boyka com passo pesado, mãos baixas, respiração visível = janela de finish máxima"
+      },
+      "main_phase": {
+        "priority": "Volume, pressão, garantir vitória",
+        "actions": [
+          "Se na frente: educated jabbing + movement, não arriscar",
+          "Se atrás: ALL IN — combinations, body shots, seek referee stoppage",
+          "Body-to-head combos: Boyka's body já foi trabalhado em R1-R2",
+          "Nunca parar de se mover — cada segundo de atividade é scorecard"
+        ],
+        "finish_opportunity": "Minuto 3+ do R3: Boyka mais gassado do que já esteve na carreira. Volume strikes + forward pressure. TKO por volume de punição é altamente plausível."
+      },
+      "corner_instruction_end_r3": "N/A — luta terminada. Se chegou ao R3 com o gameplan: resultado provável é vitória de Matheus independente do método."
+    }
+  ],
+
+  "pre_fight_adjustments": {
+    "camp_priority_1": "DRILL: check de leg kick → counter jab imediato. Esta sequência deve ser automática — reflexo, não pensamento. 30 minutos por dia, toda sessão de striking, durante TODO o camp.",
+    "camp_priority_2": "Stance switch southpaw básico: o suficiente para tirar a perna dianteira da linha de fire em caso de Plano B. Não precisa de fluência plena — apenas 3-4 movimentos básicos.",
+    "camp_priority_3": "Sparring com parceiro especializado em leg kicks — de preferência muay thai competitor. Exposição real ao dano de leg kick para criar musculação protetora e adaptação psicológica.",
+    "watch_tape_note": "Assistir às lutas vs Lucas Escobar (MAC 16, out/2025) e vs Thiago Costa (Spartacus 17, out/2022) — os dois TKOs por leg kick. Identificar o setup exato de Boyka para os kicks e treinar a detecção visual do cue.",
+    "physical_advantage": "Usar cada centímetro da vantagem de reach. 1.85m vs ~1.75m estimado = 10cm de jab advantage. Treinar o jab na distância máxima de extensão — onde Matheus acerta e Boyka não chega."
+  },
+
+  "veto_conditions_check": {
+    "three_plans_with_triggers": {
+      "status": "PASS",
+      "plans": ["plan_a (default — jab control)", "plan_b (leg kick damage — adaptive)", "plan_c (R3 territory)"],
+      "all_have_activation_triggers": true
+    },
+    "round_breakdown_present": {
+      "status": "PASS",
+      "rounds": 3,
+      "each_has_corner_instruction": true
+    },
+    "specific_counters_to_habits": {
+      "status": "PASS",
+      "habits_addressed": 5,
+      "all_have_cue_and_action": true
+    },
+    "overall_veto_status": "CLEAR"
+  }
+}

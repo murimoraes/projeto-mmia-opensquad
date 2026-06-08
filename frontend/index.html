@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MMIA — MMA Intelligence Analysis</title>
+  <title>MMIA — Matheus Rocha × Lucas Boyka</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
 
@@ -20,12 +20,12 @@
       </div>
       <div class="nav-links">
         <a href="#analysis" class="nav-link active">Analysis</a>
+        <a href="#cartel" class="nav-link">Cartel</a>
         <a href="#gameplan" class="nav-link">Gameplan</a>
-        <a href="#metrics" class="nav-link">Metrics</a>
-        <a href="#script" class="nav-link">Python</a>
+        <a href="#metrics" class="nav-link">Métricas</a>
       </div>
       <div class="nav-actions">
-        <button class="btn-secondary" onclick="loadData()">Load Run</button>
+        <span class="nav-badge">08 Jun 2026</span>
         <button class="btn-primary" onclick="document.getElementById('fileInput').click()">
           Import JSON
         </button>
@@ -38,8 +38,9 @@
   <header class="hero" id="analysis">
     <div class="container">
       <div class="matchup-header">
+
         <div class="fighter-card" id="fighter-card">
-          <div class="fighter-badge">LUTADOR</div>
+          <div class="fighter-badge">LUTADOR A</div>
           <h1 class="fighter-name" id="fighter-name">—</h1>
           <div class="fighter-record" id="fighter-record">W–L–D</div>
           <div class="fighter-meta" id="fighter-meta">
@@ -53,6 +54,16 @@
           <div class="vs-label">VS</div>
           <div class="rounds-badge" id="rounds-badge">3R</div>
           <div class="analysis-date" id="analysis-date">—</div>
+          <div class="win-prob-block">
+            <div class="prob-bar-wrap">
+              <div class="prob-bar blue-prob" style="width:68%"></div>
+              <div class="prob-bar red-prob"  style="width:32%"></div>
+            </div>
+            <div class="prob-labels">
+              <span class="prob-lbl blue-lbl">68%</span>
+              <span class="prob-lbl red-lbl">32%</span>
+            </div>
+          </div>
         </div>
 
         <div class="fighter-card opponent" id="opponent-card">
@@ -65,44 +76,49 @@
           </div>
           <div class="fighter-form" id="opponent-form">Forma recente: —</div>
         </div>
+
       </div>
     </div>
   </header>
 
-  <!-- PIPELINE STATUS STRIP -->
-  <div class="pipeline-strip">
-    <div class="container">
-      <div class="pipeline-steps" id="pipeline-steps">
-        <div class="p-step done"><span class="p-icon">🔍</span><span>Coleta</span></div>
-        <div class="p-divider"></div>
-        <div class="p-step done"><span class="p-icon">🦴</span><span>Biomecânica</span></div>
-        <div class="p-divider"></div>
-        <div class="p-step done"><span class="p-icon">📊</span><span>Métricas</span></div>
-        <div class="p-divider"></div>
-        <div class="p-step done"><span class="p-icon">🎯</span><span>Gameplan</span></div>
-        <div class="p-divider"></div>
-        <div class="p-step done"><span class="p-icon">✅</span><span>Síntese</span></div>
-      </div>
-    </div>
-  </div>
 
   <main class="main container">
+
+    <!-- CARTEL DE LUTAS -->
+    <section class="section" id="cartel">
+      <div class="section-header">
+        <h2 class="section-title">Cartel Completo</h2>
+        <span class="section-badge">Histórico de Lutas</span>
+      </div>
+      <div class="history-grid">
+        <div class="history-col">
+          <div class="history-col-header blue-header">
+            <span class="history-fighter-name" id="history-fighter-name">Matheus "Sniper" Rocha</span>
+            <span class="history-record">9-1-0</span>
+          </div>
+          <div id="fighter-history"></div>
+        </div>
+        <div class="history-col">
+          <div class="history-col-header red-header">
+            <span class="history-fighter-name" id="history-opponent-name">Lucas "Boyka" de Araujo</span>
+            <span class="history-record">6-3-0</span>
+          </div>
+          <div id="opponent-history"></div>
+        </div>
+      </div>
+    </section>
 
     <!-- METRICS GRID -->
     <section class="section" id="metrics">
       <div class="section-header">
-        <h2 class="section-title">Comparação de Matchup</h2>
-        <span class="section-badge">Métricas Quantitativas</span>
+        <h2 class="section-title">Comparação de Métricas</h2>
+        <span class="section-badge">Rocha vs Boyka</span>
       </div>
-
-      <div class="matchup-grid" id="matchup-grid">
-        <!-- Populated by JS -->
-        <div class="matchup-placeholder">
-          <div class="placeholder-icon">📊</div>
-          <p>Carregue um arquivo <strong>fighter-metrics.json</strong> ou <strong>fighter-data.json</strong> para visualizar as métricas.</p>
-          <button class="btn-primary" onclick="loadDemo()">Ver Demo</button>
-        </div>
+      <div class="metrics-legend">
+        <span class="legend-item blue-lbl">● Matheus Rocha</span>
+        <span class="legend-item red-lbl">● Lucas Boyka</span>
       </div>
+      <div class="matchup-grid" id="matchup-grid"></div>
     </section>
 
     <!-- EDGE BARS -->
@@ -111,77 +127,52 @@
         <h2 class="section-title">Edge por Dimensão</h2>
         <span class="section-badge">Vantagem Relativa</span>
       </div>
-      <div class="edge-chart" id="edge-chart">
-        <div class="matchup-placeholder">
-          <div class="placeholder-icon">⚡</div>
-          <p>Edge de matchup aparece aqui após carregar os dados de métricas.</p>
-        </div>
-      </div>
+      <div class="edge-chart" id="edge-chart"></div>
     </section>
 
     <!-- FATIGUE PROJECTION -->
     <section class="section">
       <div class="section-header">
         <h2 class="section-title">Projeção de Fadiga</h2>
-        <span class="section-badge">Modelo Round-a-Round</span>
+        <span class="section-badge">Output por Round</span>
       </div>
-      <div class="fatigue-chart" id="fatigue-chart">
-        <div class="matchup-placeholder">
-          <div class="placeholder-icon">🔋</div>
-          <p>Projeção de fadiga por round aparece aqui.</p>
-        </div>
-      </div>
+      <div class="fatigue-chart" id="fatigue-chart"></div>
     </section>
 
-    <!-- RISK & OPPORTUNITY WINDOWS -->
+    <!-- RISK & OPPORTUNITY -->
     <div class="two-col">
       <section class="section">
         <div class="section-header">
           <h2 class="section-title">Janelas de Risco</h2>
           <span class="section-badge danger">Alertas</span>
         </div>
-        <div id="risk-windows">
-          <div class="matchup-placeholder"><div class="placeholder-icon">⚠️</div><p>—</p></div>
-        </div>
+        <div id="risk-windows"></div>
       </section>
-
       <section class="section">
         <div class="section-header">
           <h2 class="section-title">Janelas de Oportunidade</h2>
           <span class="section-badge success">Explorar</span>
         </div>
-        <div id="opp-windows">
-          <div class="matchup-placeholder"><div class="placeholder-icon">🎯</div><p>—</p></div>
-        </div>
+        <div id="opp-windows"></div>
       </section>
     </div>
 
     <!-- VICTORY SCENARIOS -->
     <section class="section" id="scenarios">
       <div class="section-header">
-        <h2 class="section-title">Probabilidades de Vitória</h2>
-        <span class="section-badge">Por Cenário</span>
+        <h2 class="section-title">Probabilidades por Cenário</h2>
+        <span class="section-badge">Vitória de Matheus Rocha</span>
       </div>
-      <div class="scenarios-grid" id="scenarios-grid">
-        <div class="matchup-placeholder">
-          <div class="placeholder-icon">🏆</div>
-          <p>Probabilidades de vitória por cenário aparecem aqui.</p>
-        </div>
-      </div>
+      <div class="scenarios-grid" id="scenarios-grid"></div>
     </section>
 
-    <!-- GAMEPLAN SECTION -->
+    <!-- GAMEPLAN -->
     <section class="section" id="gameplan">
       <div class="section-header">
         <h2 class="section-title">Gameplan Estratégico</h2>
         <span class="section-badge">Planos A · B · C</span>
       </div>
-      <div id="gameplan-content">
-        <div class="matchup-placeholder">
-          <div class="placeholder-icon">🎯</div>
-          <p>Carregue um arquivo <strong>gameplan.json</strong> para visualizar o gameplan.</p>
-        </div>
-      </div>
+      <div id="gameplan-content"></div>
     </section>
 
     <!-- ROUND BREAKDOWN -->
@@ -190,55 +181,25 @@
         <h2 class="section-title">Breakdown por Round</h2>
         <span class="section-badge">Instrução de Corner</span>
       </div>
-      <div id="round-breakdown">
-        <div class="matchup-placeholder">
-          <div class="placeholder-icon">🔔</div>
-          <p>Breakdown tático por round aparece aqui.</p>
-        </div>
-      </div>
+      <div id="round-breakdown"></div>
     </section>
 
     <!-- SPECIFIC COUNTERS -->
     <section class="section">
       <div class="section-header">
         <h2 class="section-title">Counters Específicos</h2>
-        <span class="section-badge">Hábitos do Oponente</span>
+        <span class="section-badge">Hábitos de Lucas Boyka</span>
       </div>
-      <div id="counters-grid">
-        <div class="matchup-placeholder">
-          <div class="placeholder-icon">🥊</div>
-          <p>Counters específicos aos hábitos do oponente aparecem aqui.</p>
-        </div>
-      </div>
+      <div id="counters-grid"></div>
     </section>
 
     <!-- BIOMECHANICAL HABITS -->
     <section class="section">
       <div class="section-header">
-        <h2 class="section-title">Hábitos Biomecânicos</h2>
-        <span class="section-badge">Análise de Padrões</span>
+        <h2 class="section-title">Hábitos Biomecânicos Identificados</h2>
+        <span class="section-badge">Lucas "Boyka" de Araujo</span>
       </div>
-      <div id="habits-grid">
-        <div class="matchup-placeholder">
-          <div class="placeholder-icon">🦴</div>
-          <p>Carregue um arquivo <strong>biomechanical-analysis.json</strong> para ver os hábitos identificados.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- PYTHON SCRIPT -->
-    <section class="section" id="script">
-      <div class="section-header">
-        <h2 class="section-title">Script Python</h2>
-        <span class="section-badge">mma-analysis.py</span>
-      </div>
-      <div class="script-block" id="script-block">
-        <div class="script-placeholder">
-          <div class="placeholder-icon">🐍</div>
-          <p>O script <strong>mma-analysis.py</strong> gerado aparecerá aqui para visualização.</p>
-          <p class="script-hint">Requirements: mediapipe · opencv-python · matplotlib · pandas</p>
-        </div>
-      </div>
+      <div id="habits-grid"></div>
     </section>
 
   </main>
@@ -250,10 +211,12 @@
         <span class="nav-logo">⬡</span>
         <span>MMIA — MMA Intelligence Analysis</span>
       </div>
-      <div class="footer-note">Análise baseada em dados quantitativos e biomecânicos. Todos os insights são suportados por evidências.</div>
+      <div class="footer-note">
+        Dados coletados em 08/06/2026 · Fontes: FightMatrix, SFT Combat, LFA 151, Spartacus MMA, Facebook SFT  ·  Opensquad v1.1.0
+      </div>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
