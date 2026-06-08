@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MMIA — MMA Intelligence Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <span class="nav-logo">⬡</span>
+        <span class="nav-name">MMIA</span>
+        <span class="nav-tagline">Intelligence Analysis</span>
+      </div>
+      <div class="nav-links">
+        <a href="#analysis" class="nav-link active">Analysis</a>
+        <a href="#gameplan" class="nav-link">Gameplan</a>
+        <a href="#metrics" class="nav-link">Metrics</a>
+        <a href="#script" class="nav-link">Python</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-secondary" onclick="loadData()">Load Run</button>
+        <button class="btn-primary" onclick="document.getElementById('fileInput').click()">
+          Import JSON
+        </button>
+        <input type="file" id="fileInput" accept=".json" style="display:none" onchange="handleFile(event)" />
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO MATCHUP HEADER -->
+  <header class="hero" id="analysis">
+    <div class="container">
+      <div class="matchup-header">
+        <div class="fighter-card" id="fighter-card">
+          <div class="fighter-badge">LUTADOR</div>
+          <h1 class="fighter-name" id="fighter-name">—</h1>
+          <div class="fighter-record" id="fighter-record">W–L–D</div>
+          <div class="fighter-meta" id="fighter-meta">
+            <span class="meta-pill" id="fighter-weight">—</span>
+            <span class="meta-pill" id="fighter-stance">—</span>
+          </div>
+          <div class="fighter-form" id="fighter-form">Forma recente: —</div>
+        </div>
+
+        <div class="vs-block">
+          <div class="vs-label">VS</div>
+          <div class="rounds-badge" id="rounds-badge">3R</div>
+          <div class="analysis-date" id="analysis-date">—</div>
+        </div>
+
+        <div class="fighter-card opponent" id="opponent-card">
+          <div class="fighter-badge opp">OPONENTE</div>
+          <h1 class="fighter-name" id="opponent-name">—</h1>
+          <div class="fighter-record" id="opponent-record">W–L–D</div>
+          <div class="fighter-meta" id="opponent-meta">
+            <span class="meta-pill" id="opponent-weight">—</span>
+            <span class="meta-pill" id="opponent-stance">—</span>
+          </div>
+          <div class="fighter-form" id="opponent-form">Forma recente: —</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PIPELINE STATUS STRIP -->
+  <div class="pipeline-strip">
+    <div class="container">
+      <div class="pipeline-steps" id="pipeline-steps">
+        <div class="p-step done"><span class="p-icon">🔍</span><span>Coleta</span></div>
+        <div class="p-divider"></div>
+        <div class="p-step done"><span class="p-icon">🦴</span><span>Biomecânica</span></div>
+        <div class="p-divider"></div>
+        <div class="p-step done"><span class="p-icon">📊</span><span>Métricas</span></div>
+        <div class="p-divider"></div>
+        <div class="p-step done"><span class="p-icon">🎯</span><span>Gameplan</span></div>
+        <div class="p-divider"></div>
+        <div class="p-step done"><span class="p-icon">✅</span><span>Síntese</span></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="main container">
+
+    <!-- METRICS GRID -->
+    <section class="section" id="metrics">
+      <div class="section-header">
+        <h2 class="section-title">Comparação de Matchup</h2>
+        <span class="section-badge">Métricas Quantitativas</span>
+      </div>
+
+      <div class="matchup-grid" id="matchup-grid">
+        <!-- Populated by JS -->
+        <div class="matchup-placeholder">
+          <div class="placeholder-icon">📊</div>
+          <p>Carregue um arquivo <strong>fighter-metrics.json</strong> ou <strong>fighter-data.json</strong> para visualizar as métricas.</p>
+          <button class="btn-primary" onclick="loadDemo()">Ver Demo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDGE BARS -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Edge por Dimensão</h2>
+        <span class="section-badge">Vantagem Relativa</span>
+      </div>
+      <div class="edge-chart" id="edge-chart">
+        <div class="matchup-placeholder">
+          <div class="placeholder-icon">⚡</div>
+          <p>Edge de matchup aparece aqui após carregar os dados de métricas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FATIGUE PROJECTION -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Projeção de Fadiga</h2>
+        <span class="section-badge">Modelo Round-a-Round</span>
+      </div>
+      <div class="fatigue-chart" id="fatigue-chart">
+        <div class="matchup-placeholder">
+          <div class="placeholder-icon">🔋</div>
+          <p>Projeção de fadiga por round aparece aqui.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RISK & OPPORTUNITY WINDOWS -->
+    <div class="two-col">
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">Janelas de Risco</h2>
+          <span class="section-badge danger">Alertas</span>
+        </div>
+        <div id="risk-windows">
+          <div class="matchup-placeholder"><div class="placeholder-icon">⚠️</div><p>—</p></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">Janelas de Oportunidade</h2>
+          <span class="section-badge success">Explorar</span>
+        </div>
+        <div id="opp-windows">
+          <div class="matchup-placeholder"><div class="placeholder-icon">🎯</div><p>—</p></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VICTORY SCENARIOS -->
+    <section class="section" id="scenarios">
+      <div class="section-header">
+        <h2 class="section-title">Probabilidades de Vitória</h2>
+        <span class="section-badge">Por Cenário</span>
+      </div>
+      <div class="scenarios-grid" id="scenarios-grid">
+        <div class="matchup-placeholder">
+          <div class="placeholder-icon">🏆</div>
+          <p>Probabilidades de vitória por cenário aparecem aqui.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAMEPLAN SECTION -->
+    <section class="section" id="gameplan">
+      <div class="section-header">
+        <h2 class="section-title">Gameplan Estratégico</h2>
+        <span class="section-badge">Planos A · B · C</span>
+      </div>
+      <div id="gameplan-content">
+        <div class="matchup-placeholder">
+          <div class="placeholder-icon">🎯</div>
+          <p>Carregue um arquivo <strong>gameplan.json</strong> para visualizar o gameplan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROUND BREAKDOWN -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Breakdown por Round</h2>
+        <span class="section-badge">Instrução de Corner</span>
+      </div>
+      <div id="round-breakdown">
+        <div class="matchup-placeholder">
+          <div class="placeholder-icon">🔔</div>
+          <p>Breakdown tático por round aparece aqui.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIFIC COUNTERS -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Counters Específicos</h2>
+        <span class="section-badge">Hábitos do Oponente</span>
+      </div>
+      <div id="counters-grid">
+        <div class="matchup-placeholder">
+          <div class="placeholder-icon">🥊</div>
+          <p>Counters específicos aos hábitos do oponente aparecem aqui.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIOMECHANICAL HABITS -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Hábitos Biomecânicos</h2>
+        <span class="section-badge">Análise de Padrões</span>
+      </div>
+      <div id="habits-grid">
+        <div class="matchup-placeholder">
+          <div class="placeholder-icon">🦴</div>
+          <p>Carregue um arquivo <strong>biomechanical-analysis.json</strong> para ver os hábitos identificados.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PYTHON SCRIPT -->
+    <section class="section" id="script">
+      <div class="section-header">
+        <h2 class="section-title">Script Python</h2>
+        <span class="section-badge">mma-analysis.py</span>
+      </div>
+      <div class="script-block" id="script-block">
+        <div class="script-placeholder">
+          <div class="placeholder-icon">🐍</div>
+          <p>O script <strong>mma-analysis.py</strong> gerado aparecerá aqui para visualização.</p>
+          <p class="script-hint">Requirements: mediapipe · opencv-python · matplotlib · pandas</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="nav-logo">⬡</span>
+        <span>MMIA — MMA Intelligence Analysis</span>
+      </div>
+      <div class="footer-note">Análise baseada em dados quantitativos e biomecânicos. Todos os insights são suportados por evidências.</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

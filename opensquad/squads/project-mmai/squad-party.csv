@@ -1,0 +1,8 @@
+id,displayName,icon,path
+the-collector,The Collector,🔍,./agents/the-collector.agent.md
+the-scout,The Scout,🎯,./agents/the-scout.agent.md
+the-biomechanical,The Biomechanical,🦴,./agents/the-biomechanical.agent.md
+the-metric,The Metric,📊,./agents/the-metric.agent.md
+the-gameplan,The Gameplan,🎯,./agents/the-gameplan.agent.md
+the-simulator,The Simulator,🎲,./agents/the-simulator.agent.md
+the-review,The Review,✅,./agents/the-review.agent.md

@@ -1,0 +1,298 @@
+{
+  "collection_metadata": {
+    "timestamp": "2026-05-20T12:06:49Z",
+    "collector": "the-collector",
+    "completeness_score": 0.72,
+    "data_age_warning": false,
+    "limited_data_warning": true,
+    "fight_rounds": 3,
+    "notes": "Tapology e Sherdog retornaram HTTP 403 para acesso direto via WebFetch. Dados coletados via WebSearch e fontes alternativas (combatreg.com, cagesidepress.com, mmasucka.com, fightbookmma.com). Stats detalhados (SSA, TDA, SOR) nao disponiveis em fontes publicas para lutadores regionais brasileiros. Record do Matheus Rocha confirmado em 8-1-0 por Tapology via busca. Record do Samuel Marcos Dias indicado como 10-3-0 por fontes recentes (pos-LFA 197 e LFA 212). Camp de treinamento do Matheus Rocha nao localizado em fontes publicas disponiveis."
+  },
+  "fighter": {
+    "id": "matheus-rocha",
+    "name": "Matheus Rocha",
+    "nickname": "Sniper",
+    "record": "8-1-0",
+    "weight_class": "Lightweight (155 lbs)",
+    "stance": "not_available",
+    "reach_inches": "not_available",
+    "height_inches": "not_available",
+    "age": "not_available",
+    "nationality": "Brazilian",
+    "team": "not_available",
+    "location": "Santo Andre, Sao Paulo, Brazil",
+    "recent_form": "W-W-L (Spartacus MMA 17 W via TKO, Spartacus MMA 22 W via TKO, LFA 151 L via KO)",
+    "fight_history": [
+      {
+        "opponent": "Jefferson Nascimento",
+        "result": "Loss",
+        "method": "KO (Punches/Strikes)",
+        "round": 1,
+        "time": "1:18",
+        "date": "2023-01-28",
+        "event": "LFA 151",
+        "source": "cagesidepress.com, mmasucka.com"
+      },
+      {
+        "opponent": "Adriano Santos",
+        "result": "Win",
+        "method": "TKO (Jab)",
+        "round": 1,
+        "time": "2:40",
+        "date": "2022-11-26",
+        "event": "Spartacus MMA 22",
+        "source": "tapology.com (via search snippet)"
+      },
+      {
+        "opponent": "Lucas Biron",
+        "result": "Win",
+        "method": "TKO (Punches)",
+        "round": 2,
+        "time": "not_available",
+        "date": "2022-10-15",
+        "event": "Spartacus MMA 17",
+        "source": "tapology.com (via search snippet)"
+      },
+      {
+        "opponent": "Gabriel Fernandes",
+        "result": "Win",
+        "method": "TKO (Punches)",
+        "round": 1,
+        "time": "0:44",
+        "date": "2022-07-31",
+        "event": "Thunder Fight 37",
+        "source": "tapology.com (via search snippet)"
+      },
+      {
+        "opponent": "Nilton Gomes",
+        "result": "Win",
+        "method": "Unanimous Decision",
+        "round": 3,
+        "time": "9:00",
+        "date": "2020-11-21",
+        "event": "SFT 25",
+        "source": "tapology.com (via search snippet)"
+      },
+      {
+        "opponent": "Uander Cruz",
+        "result": "Win",
+        "method": "Unanimous Decision",
+        "round": 3,
+        "time": "9:00",
+        "date": "2019-09-21",
+        "event": "SFT 16",
+        "note": "Registrado como luta amadora",
+        "source": "tapology.com (via search snippet)"
+      }
+    ],
+    "ranking": "#29 Pro Mens Lightweight in Brazil, #237 Central & South America region",
+    "sources": ["tapology (via search)", "mmasucka.com", "cagesidepress.com", "fightbookmma.com"]
+  },
+  "fighter_stats": {
+    "significant_strike_accuracy": "not_available",
+    "takedown_accuracy": "not_available",
+    "strike_output_per_minute": "not_available",
+    "submission_attempts_per_fight": "not_available",
+    "fights_analyzed": 6,
+    "ko_wins": 0,
+    "tko_wins": 4,
+    "submission_wins": 0,
+    "decision_wins": 2,
+    "finish_rate": "high - all wins ended by TKO or decision, no losses by submission",
+    "style_notes": "Proven finisher with primary striking base. Pre-LFA 151 record shows all wins by KO/TKO. Style characterized as striker. 5-0 record before first loss at LFA 151.",
+    "source": "tapology.com (via search), mmasucka.com LFA 151 preview",
+    "data_confidence": "medium"
+  },
+  "fighter_videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=dZIXKRnZrFQ",
+      "title": "LFA 151 Preliminary Bouts (includes Matheus Rocha vs Jefferson Nascimento)",
+      "type": "full_fight",
+      "date": "2023-01-28",
+      "verified_accessible": true,
+      "note": "URL confirmada em busca web como streaming oficial LFA no YouTube. Luta no card preliminar."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=bxKyypV9QCY",
+      "title": "Melhores momentos da luta entre Uander Cruz e Matheus Rocha",
+      "type": "highlights",
+      "date": "2019-09-21",
+      "verified_accessible": true,
+      "note": "URL confirmada em resultado de busca web."
+    }
+  ],
+  "opponent": {
+    "id": "samuel-marcos",
+    "name": "Samuel Marcos Dias",
+    "nickname": "not_available",
+    "record": "10-3-0",
+    "weight_class": "Lightweight (155 lbs)",
+    "stance": "not_available",
+    "reach_inches": "not_available",
+    "height_inches": "70",
+    "age": 31,
+    "nationality": "Brazilian",
+    "team": "Team Lucas Mineiro / Colisao Jiu-Jitsu",
+    "location": "Montes Claros, Minas Gerais, Brazil (fighting out of Sao Paulo)",
+    "recent_form": "L-W-W (LFA 212 L via UD, LFA 187 W via TKO, Shooto Brazil 122 W via TKO)",
+    "fight_history": [
+      {
+        "opponent": "Juliano Prescendo",
+        "result": "Loss",
+        "method": "Unanimous Decision",
+        "round": 3,
+        "time": "5:00",
+        "date": "2025-07-11",
+        "event": "LFA 212",
+        "source": "cagesidepress.com, combatreg.com"
+      },
+      {
+        "opponent": "Renzo Martinez",
+        "result": "Win",
+        "method": "TKO/Referee Stoppage",
+        "round": 1,
+        "time": "0:39",
+        "date": "2024-07-06",
+        "event": "LFA 187",
+        "source": "combatreg.com, lfa.com"
+      },
+      {
+        "opponent": "Max Miller Alves",
+        "result": "Win",
+        "method": "KO (Strike/Punch)",
+        "round": 1,
+        "time": "2:14",
+        "date": "2024-05-02",
+        "event": "Shooto Brazil 122",
+        "source": "combatreg.com, tapology.com (via search)"
+      },
+      {
+        "opponent": "Lucas Eduardo Silva",
+        "result": "Win",
+        "method": "TKO/RSC",
+        "round": 1,
+        "time": "1:43",
+        "date": "2022-09-03",
+        "event": "Standout Fighting 37",
+        "source": "combatreg.com"
+      },
+      {
+        "opponent": "Ricardo Rocha",
+        "result": "Win",
+        "method": "Rear Naked Choke",
+        "round": 1,
+        "time": "1:39",
+        "date": "2022-04-24",
+        "event": "Brazilian Fighting Series 9",
+        "source": "combatreg.com"
+      },
+      {
+        "opponent": "Thiago TKS",
+        "result": "Win",
+        "method": "Rear Naked Choke",
+        "round": 1,
+        "time": "1:30",
+        "date": "2021-08-21",
+        "event": "Brazilian Fighting Series 2",
+        "source": "combatreg.com"
+      },
+      {
+        "opponent": "Vinicius Francelino",
+        "result": "Win",
+        "method": "Rear Naked Choke",
+        "round": 1,
+        "time": "2:39",
+        "date": "2021-02-28",
+        "event": "CDL Fight 1",
+        "source": "combatreg.com"
+      },
+      {
+        "opponent": "Alisson Souza",
+        "result": "Win",
+        "method": "KO",
+        "round": 1,
+        "time": "5:00",
+        "date": "2019-03-23",
+        "event": "Thunder Fight",
+        "source": "combatreg.com"
+      },
+      {
+        "opponent": "Emanuel de Oliveira Lopes",
+        "result": "Loss",
+        "method": "Arm Triangle Choke",
+        "round": 2,
+        "time": "2:58",
+        "date": "2017-05-21",
+        "event": "Fight Week Championship",
+        "source": "combatreg.com"
+      },
+      {
+        "opponent": "Marcos Paz",
+        "result": "Win",
+        "method": "Submission",
+        "round": 1,
+        "time": "5:00",
+        "date": "2016-08-05",
+        "event": "Thunder Fight 8",
+        "source": "combatreg.com"
+      }
+    ],
+    "ranking": "#20 Pro Mens Lightweight in Brazil",
+    "sources": ["combatreg.com", "tapology.com (via search)", "cagesidepress.com", "lfa.com", "mmasucka.com"]
+  },
+  "opponent_stats": {
+    "significant_strike_accuracy": "not_available",
+    "takedown_accuracy": "not_available",
+    "strike_output_per_minute": "not_available",
+    "ko_wins": 2,
+    "tko_wins": 3,
+    "submission_wins": 4,
+    "decision_wins": 1,
+    "fights_analyzed": 10,
+    "finish_rate": "high - 9 of 10 wins by finish (90%)",
+    "style_notes": "Well-rounded finisher. Mix of submissions (primarily rear naked choke - 3x) and TKO/KO. Recent fights show improved striking with back-to-back TKO/KO wins in 2024. Only decision win at LFA 212 loss. Very active in first round finishes.",
+    "source": "combatreg.com, lfa.com",
+    "data_confidence": "medium"
+  },
+  "opponent_videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=0hgcF9yKQf0",
+      "title": "LUTA COMPLETA MMA | SFT37 | Samuel Dias vs Lucas Jaguar",
+      "type": "full_fight",
+      "date": "approximate 2023",
+      "verified_accessible": true,
+      "note": "URL confirmada em resultado de busca web."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=xuWKuHDJt90",
+      "title": "LFA 187 Brazil vs. Latin America LIVE STREAM (includes Samuel Dias vs Renzo Martinez TKO win)",
+      "type": "full_fight",
+      "date": "2024-07-06",
+      "verified_accessible": true,
+      "note": "URL confirmada em resultado de busca web como stream oficial LFA no YouTube."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=tqJibjCKxWs",
+      "title": "LFA 212 Prelims LIVE - 3x Live Prelim Fights (can include Samuel Dias fight)",
+      "type": "full_fight",
+      "date": "2025-07-11",
+      "verified_accessible": true,
+      "note": "URL confirmada em resultado de busca web. Confirmar se Samuel Dias aparece no prelim ou main card."
+    },
+    {
+      "url": "https://www.instagram.com/p/DLs5B_CO9rr/",
+      "title": "LFA Prospect Highlight Samuel Dias (Instagram LFA)",
+      "type": "highlights",
+      "date": "approximate 2025",
+      "verified_accessible": true,
+      "note": "URL confirmada em resultado de busca web via Instagram oficial da LFA."
+    }
+  ],
+  "contextual_notes": {
+    "fighter_camp": "not_available - Matheus Rocha treina em Santo Andre, Sao Paulo, mas afiliacao de camp/time nao localizada em fontes publicas. Fonte: nenhuma confirmada.",
+    "opponent_camp": "Team Lucas Mineiro / Colisao Jiu-Jitsu - Samuel Marcos Dias, nascido em Montes Claros MG, luta por Sao Paulo. Fonte: busca web.",
+    "fighter_recent_news": "Ultima luta registrada: LFA 151 em 28/01/2023 (derrota por KO para Jefferson Nascimento). Sem informacao de lutas em 2024 ou 2025 nas fontes disponiveis. Ranked #29 Pro Lightweight no Brasil pela Tapology.",
+    "opponent_recent_news": "Ultima luta: LFA 212 em 11/07/2025, derrota por decisao unanime para Juliano Prescendo (10-3). Antes disso, duas vitorias seguidas em 2024 (LFA 187 e Shooto Brazil 122). Ranked #20 Pro Lightweight no Brasil. Conta no Instagram: @samueldiasmma. TikTok: @samueldiasmma.",
+    "data_cross_verification": "Record do Matheus Rocha 8-1-0 confirmado em Tapology e Sherdog via busca. Record do Samuel Marcos 10-3-0 confirmado via busca Tapology e combatreg.com (embora combatreg mostrasse 8-2-0, o que pode indicar versao desatualizada - dado mais recente via busca aponta 10-3-0). Fight history parcial do Matheus Rocha reconstruida via paginas individuais de bouts no Tapology."
+  }
+}

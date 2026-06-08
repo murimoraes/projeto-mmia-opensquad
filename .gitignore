@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.local
+
+# Logs
+*.log
+
+# Claude Code local settings (may contain tokens)
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build outputs
+dist/
+build/
+
+# Opensquad inner git history (framework clonado de renatoasse/opensquad)
+opensquad/.git-backup/
+
+# Opensquad memory (personal data)
+opensquad/_opensquad/_memory/company.md
+opensquad/_opensquad/_memory/preferences.md

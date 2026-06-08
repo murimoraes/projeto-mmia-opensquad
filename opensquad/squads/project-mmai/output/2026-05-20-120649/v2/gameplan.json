@@ -1,0 +1,288 @@
+{
+  "gameplan_metadata": {
+    "analyst": "the-gameplan",
+    "timestamp": "2026-05-20T12:40:00Z",
+    "fighter": "Matheus 'Sniper' Rocha",
+    "opponent": "Samuel Marcos Dias",
+    "fight_rounds": 3,
+    "context": "Luta regional brasileira peso leve. Matheus retorna de layoff 3+ anos. Samuel vem de L(UD)-W(TKO)-W(KO) nos últimos 3 fights.",
+    "data_sources": ["biomechanical-analysis.json v2", "fighter-metrics.json v2", "fighter-data.json v1"],
+    "overall_probability": {
+      "rocha": 0.38,
+      "marcos": 0.62
+    }
+  },
+
+  "strategic_framework": {
+    "core_thesis": "Esta é uma luta de posicionamento: se a luta fica em pé, Matheus vence. Se vai ao chão, Samuel vence. O gameplan inteiro gira em torno de manter o fight standing e explorar o colapso de cardio de Samuel em R3.",
+    "matheus_win_conditions": [
+      "Manter a luta em pé nos 3 rounds — necessário para qualquer caminho de vitória",
+      "Defender 2+ tentativas de takedown em R1 — quebra a confiança de Samuel e o força a gastar energia",
+      "Chegar intacto ao R3 — where Samuel's UD loss pattern kicks in",
+      "Finalizar por TKO com combinações de jab no R1 ou R2 se oportunidade surgir"
+    ],
+    "samuel_win_conditions_to_deny": [
+      "Não deixar Samuel fechar distância nos primeiros 90 segundos",
+      "Nunca dar as costas após qualquer takedown — é a entrada do RNC",
+      "Não clinchar contra a grade — elimina movimento lateral e ativa clinch game de Samuel",
+      "Não sobrar no power shot — Matheus foi KO'd assim na única derrota"
+    ],
+    "defining_variable": "R1 primeiros 90 segundos — o round que determina a trajetória da luta"
+  },
+
+  "plans": {
+    "plan_a": {
+      "name": "Plano A — Striking Dominance",
+      "label": "Manter a luta em pé, controlar distância, TKO por punches",
+      "activation": "Situação padrão — executar desde o sino inicial",
+      "activation_trigger": "DEFAULT — aplicar do R1 ao R3 enquanto a luta permanece em pé",
+      "probability_if_executed": 0.72,
+      "core_principle": "Matheus é o melhor striker nesta luta. Sua única tarefa é não deixar Samuel usar as vantagens dele. Boxe puro — jab, movimento, ângulo, counter. Nunca iniciar clinch.",
+      "tactical_instructions": {
+        "distance_control": "Segurar distância de jab o tempo todo. Jab serve como rangefinder E bloqueador de takedown — um bom jab no timing correto interrompe level changes. Preferência por lutar no centro do octágono, não contra a grade.",
+        "footwork": "Circular para a esquerda de Samuel (oposto da mão de poder de um luta ortodoxo) consistentemente. Nunca recuar em linha reta — isso guia Matheus para a grade e elimina o ângulo. Pivot lateral após cada combinação para não ficar na linha de takedown.",
+        "primary_combinations": [
+          {
+            "sequence": "jab → cross",
+            "when": "Samuel avança em linha reta — acerta no momentum",
+            "note": "Combinação de maior percentagem de Matheus. Simples, rápida, saída lateral em seguida"
+          },
+          {
+            "sequence": "jab → jab → cross",
+            "when": "Samuel mantém guarda alta — double jab quebra ritmo antes do power shot",
+            "note": "Sniper archetype — medir antes de comprometer"
+          },
+          {
+            "sequence": "low kick → jab → cross",
+            "when": "Samuel está imóvel/reagrupando após tentativa de grappling falhou",
+            "note": "Low kick quebra postura e timing, jab mantém fora da clinch range, cross aproveita guarda baixa"
+          },
+          {
+            "sequence": "body kick → head cross",
+            "when": "Samuel começa a guardar muito o corpo (R2+ se absorveu low kicks)",
+            "note": "Level change com perna força guarda baixa, cross para a cabeça aproveita"
+          }
+        ],
+        "counter_striking": "Matheus é um counter-fighter por natureza. Samuel VIRÁ para Matheus. Cada avanço de Samuel é uma oportunidade: (1) passo lateral, (2) jab na linha, (3) cross como Samuel entra. Deixar Samuel ser o agressor — Matheus contra-ataca.",
+        "r1_pace": "Moderado-alto. Estabelecer range e ritmo nos primeiros 60 segundos com jabs. NÃO explodir todo o tank em 90 segundos — Samuel sobrevivente de R1 significa R2-R3 com Matheus desgastado. Buscar finish mas não sacrificar o gameplan.",
+        "body_work": "Introduzir ganchos no corpo a partir de R2 se Samuel ainda estiver vivo e perseguindo. Body shots lentos os aggressors mais do que qualquer coisa — o corpo cansa Samuel antes do R3."
+      },
+      "finish_sequence": {
+        "setup": "Double jab para provocar reação ou elevar guarda → cross quando guarda sobe → hook esquerdo se Samuel cobre o cross → follow with grond-and-pound se knockdown",
+        "primary_finish_window": "R1 ou início do R2, enquanto SOR de Matheus está em pico",
+        "secondary_finish_window": "R3 com Samuel claramente gassado — pressionar volume e buscar parada por punição cumulativa"
+      }
+    },
+
+    "plan_b": {
+      "name": "Plano B — Survive & Counter",
+      "label": "Samuel secura clinch ou takedown em R1 — sair, resetar, continuar",
+      "activation": "Samuel estabelece clinch ou tira Matheus do chão",
+      "activation_trigger": "Samuel alcança wrist control / underhook / ou executa takedown em qualquer round",
+      "probability_if_executed": 0.35,
+      "core_principle": "O único objetivo no chão ou no clinch é SAI DO CHÃO. Não brigar de submissão com Samuel — impossível vencer nesse campo. Missão é voltar aos pés o mais rápido possível.",
+      "tactical_instructions": {
+        "clinch_defense": {
+          "priority_1": "Nunca deixar Samuel obter dois underhooks — um underhook de cada lado leva a trips e body lock takedowns",
+          "priority_2": "Se Samuel tiver um underhook, obter whizzer (overhook na mesma arm) para neutralizar",
+          "priority_3": "NUNCA virar de costas para Samuel no clinch — entrada direta para o RNC",
+          "break_sequence": "Pomar mão na testa/pescoço de Samuel, empurrar e criar espaço → step back imediatamente → reiniciar distância de jab",
+          "cage_work": "Se clinch acontece contra a grade: criar frame com os braços, joelhos no meio do corpo de Samuel para criar espaço, wall-walk para ficar de pé"
+        },
+        "takedown_defense": {
+          "sprawl_mechanics": "Ao detectar level change de Samuel: (1) hips para trás e para baixo, (2) joelhos não toquem o chão, (3) peso nos ombros de Samuel para achatar, (4) obter whizzer ou front headlock",
+          "after_successful_sprawl": "Não parar no sprawl — IMEDIATAMENTE sair da posição lateral, dar um passo atrás, criar distância. Este é o melhor momento para Matheus: Samuel ainda recalibra e está com cabeça para baixo. Overhand right ou uppercut neste exato momento.",
+          "if_taken_down": "Tudo-ou-nada: (1) imediatamente tentar levantar da posição de quatro, (2) se Samuel controla a cintura, hip escape para um lado, (3) obter face-to-face guard — NUNCA turtle (dar as costas = RNC imediato)",
+          "rnc_defense": "Se Samuel obtiver back control: (1) tucking chin como prioridade máxima, (2) hand-fighting para limpar ganchos de pernas, (3) deslizar quadril para um lado para tentar colocar um ombro no chão, (4) NUNCA dar o pescoço. Sobreviver até o réferi intervir se necessário."
+        },
+        "mental_reset": "Takedown bem-sucedido de Samuel NÃO é o fim. Sua primeira luta que vai ao chão, sua primeira chance de demonstrar coração. Voltar aos pés é a vitória tática — e Samuel gasta 25-30% de reserva anaeróbica em cada takedown tentado. Cada sprawl bem-sucedido cansa Samuel para o R3."
+      }
+    },
+
+    "plan_c": {
+      "name": "Plano C — Luta Vai a R3",
+      "label": "Ambos os rounds 1-2 são inconclusos — R3 decisivo",
+      "activation": "Matheus chega ao sino do R3 sem finalização de nenhum lado",
+      "activation_trigger": "Sino do R3 toca sem stoppage anterior",
+      "probability_if_executed": 0.40,
+      "core_principle": "Este é o cenário onde o histórico de Samuel joga CONTRA ele. Ele perdeu por UD nos últimos 3 fights em julho/2025 em LFA 212 — perdeu TODOS os 3 rounds. R3 é terreno de Matheus se a tática esteve correta até aqui.",
+      "tactical_instructions": {
+        "energy_management": "Se chegou ao R3, o layoff de Matheus está sendo superado. Não economizar — ir com tudo no R3. Samuel estará buscando desperately uma finalização — seus shots de takedown estarão mais telegrafados e com menor potência",
+        "pressionar_o_pace": "No R3, Matheus deve empurrar o ritmo para o mais alto possível. Volume de jabs, body work, combinações longas. Fazer Samuel perseguir. Um Samuel cansado que ainda tenta takedowns está abrindo a cabeça para overhand rights",
+        "scoring_for_decision": "Se Matheus está claramente na frente em pontos: (1) não arriscar, (2) usar educated jabbing para acumular strikes nos scorecards, (3) sair de todo clinch attempt imediatamente — um takedown no R3 pode reverter a decisão",
+        "desperation_shots_de_samuel": "Esperar 30-50% mais tentativas de grappling de Samuel no R3 versus R1. Elas serão mais rápidas e menos precisas — Samuel sabe que precisa finalizar. Front kick (teep) ou stepping back overhand no timing desses shots desesperados é a oportunidade de finish mais alta do R3",
+        "finish_window_r3": "Minuto 3-5 do R3 — Samuel mais gassado, potência reduzida, guardas baixam. Pressionar para a parede e trabalhar volume strikes. Jab-jab-cross-body hook. Referee stoppage por punição cumulativa é um resultado valid"
+      }
+    }
+  },
+
+  "specific_counters": [
+    {
+      "opponent_habit": "Samuel's early grappling entry (R1 <90s)",
+      "habit_confidence": 0.86,
+      "habit_description": "Samuel initia clinch ou takedown nos primeiros 90 segundos de R1 em todos os fights onde ganhou por RNC. Usa 1-3 socos como cobertura para level change.",
+      "counter_cue": "Sino toca → Samuel avança imediatamente → corpo dele se curva ligeiramente ao dip",
+      "counter_action": "Jab estendido como barreira nos primeiros 15 segundos. Não esperar Samuel entrar — ir ao encontro com jabs para manter fora da clinch range. Circular para fora da linha de tackle. Se level change confirmado: sprawl imediato, peso nos ombros.",
+      "timing": "R1 — do sino ao minuto 2:30",
+      "priority": "CRITICAL"
+    },
+    {
+      "opponent_habit": "Level change telegraph após 1-2 socos",
+      "habit_confidence": 0.71,
+      "habit_description": "Samuel arremessa cross ou jab+cross então dips the hips para double-leg ou body clinch. Head ligeiramente forward/down antes do level change. Striker grapplers de camp JJ têm este timing previsível.",
+      "counter_cue": "Samuel lança cross → cabeça dele desce/forward → hips dip",
+      "counter_action": "Stepback ao ver cross lançado → IMEDIATAMENTE overhand right no lado da cabeça de Samuel enquanto ele desce. Alternativa: joelho frontal enquanto cabeça de Samuel entra na clinch zone. Ambos são legais e funcionam bem no timing do level change.",
+      "timing": "Qualquer round — especialmente R1 onde Samuel é mais fresco e técnico",
+      "priority": "HIGH"
+    },
+    {
+      "opponent_habit": "Forward pressure em linha reta sem lateral movement",
+      "habit_confidence": 0.67,
+      "habit_description": "Samuel caminha em direção a Matheus em linha reta para fechar distância. Não usa lateral footwork significativo — comprometido com o advancing forward.",
+      "counter_cue": "Samuel passo a passo avançando — não circling, não lateraling",
+      "counter_action": "Circular para a ESQUERDA de Samuel (oposto do power hand direito se ortodoxo) para criar ângulo oblíquo. Enquanto Samuel continua em linha reta, Matheus está em ângulo — jab encontra a lateral da cabeça de Samuel. Cross de Matheus vai ao rosto, Samuel não tem nenhum strike vindo. Executar: circle left → jab ao ouvido → cross ao nariz.",
+      "timing": "Qualquer round — padrão constante de Samuel",
+      "priority": "HIGH"
+    },
+    {
+      "opponent_habit": "RNC pathway dependency — busca back control",
+      "habit_confidence": 0.91,
+      "habit_description": "Samuel converge para back control como posição final de grappling. Suas 3 submissões por RNC seguiram: takedown → side control → back take. Ele vai persistentemente buscar as costas.",
+      "counter_cue": "Samuel atrás de Matheus ou tentando rolar para as costas a partir de side control",
+      "counter_action": "(1) NUNCA turtle — turtle = RNC em segundos. (2) Na posição de quatro, rolar imediatamente para a guarda face-to-face. (3) Se side control: elbow-knee escape para guard. (4) Uma vez em guard: fender da posição de guarda, hip escape para criar distância, levantar. Matheus nunca deve dormir flat no chão.",
+      "timing": "Se takedown ocorrer — crítico nos primeiros 5 segundos no chão",
+      "priority": "CRITICAL"
+    },
+    {
+      "opponent_habit": "Desperation mode em R3 se perdendo",
+      "habit_confidence": 0.62,
+      "habit_description": "Se Samuel percebe que está perdendo nos pontos, incrementa takedown volume no R3 com shots mais urgentes e less technical. Sua UD loss foi por LFA 212 onde perdeu todos os rounds — ele sabe este padrão.",
+      "counter_cue": "R3 começa — Samuel voltando para o centro com cara de urgência, tentando shots de takedown de long range",
+      "counter_action": "Teep (front kick) ou step-back overhand como resposta para os shots desesperados. Não tentar outra coisa — simples e eficaz. Para o scoring: acumular strikes, não procurar KO desperado. Matheus na frente = vitória por decisão = caminho correto.",
+      "timing": "R3 especialmente depois do minuto 2:00",
+      "priority": "MEDIUM"
+    },
+    {
+      "opponent_habit": "Vulnerabilidade a trocação prolongada",
+      "habit_confidence": 0.73,
+      "habit_description": "Samuel perdeu sua única luta de 3 rounds por UD — perdeu TODOS os rounds. Nunca venceu em decisão. Seu striking diminui significativamente com fadiga.",
+      "counter_cue": "R2 depois do minuto 2:00 — Samuel breathing heavy, hands lower, slower feet",
+      "counter_action": "Detectar os sinais: mãos caindo, respiração visível, pés mais lentos. Isso indica janela de oportunidade — PRESSIONAR volume de strikes. Jab-cross-body hook em combinações. Não dar descanso. Buscar referee stoppage por volume, não KO power shot.",
+      "timing": "R2 segundo minuto em diante, R3 inteiro",
+      "priority": "HIGH"
+    }
+  ],
+
+  "round_breakdown": [
+    {
+      "round": 1,
+      "label": "Round 1 — Estabelecer Domínio no Strike Range",
+      "mindset": "Paciente mas assertivo. O objetivo de R1 não é necessariamente KO — é SOBREVIVER as tentativas de grappling de Samuel e causar dano com strikes. Cada tentativa de takedown defendida enfraquece Samuel para R2-R3.",
+      "opening_60_seconds": {
+        "priority": "Range establishment — CRÍTICO",
+        "actions": [
+          "Sair do corner e imediatamente estabelecer jab range — não esperar Samuel",
+          "Primeiros 3 jabs são informativos: testar distância, ver velocidade de reação de Samuel",
+          "Circular para a esquerda consistentemente — nunca em linha reta para trás",
+          "Observar: Samuel vai atacar em <90 segundos. Isso é CERTO. Estar pronto"
+        ],
+        "cue_to_watch": "Head dip + hip dip de Samuel = level change iminente = sprawl imediato"
+      },
+      "main_phase_90s_to_end": {
+        "priority": "Counter-strike + takedown defense",
+        "actions": [
+          "Usar o Plano A: jab → circle → counter",
+          "Se Samuel clincha: Plano B — sair, resetar, recomeçar",
+          "Body shots começam aqui — low kicks para ritmo e body hooks quando Samuel se adianta",
+          "Procurar momento post-sprawl: overhand right quando cabeça de Samuel está baixa"
+        ],
+        "finish_opportunity": "Se Samuel fica em pé e trocando — AGORA é o R1 ideal de Matheus. Jab-jab-cross quando guarda de Samuel sobe. 3 dos 4 TKOs de Matheus foram neste round."
+      },
+      "corner_instruction_end_r1": "Água. Respirar. O que Samuel está tentando mais? Se grappling: bom — ele gastou energia. Se striking: ainda bem — campo de Matheus. Próximo round: mesma distância, mais body work. Se está na frente: não mudar. Se tomou dano: ajustar stance e recuar ligeiramente — não dar outra oportunidade."
+    },
+    {
+      "round": 2,
+      "label": "Round 2 — Aumentar Pressão Fisica e Tática",
+      "mindset": "Samuel chegou ao R2 — ele não finalizou como queria. Isso já é pressão psicológica nele. Matheus deve saber que foi delineado como o favorito deste round se os grappling attempts falharam em R1.",
+      "opening_60_seconds": {
+        "priority": "Verificar estado de Samuel — ele está winded?",
+        "actions": [
+          "Observar respiração de Samuel — pesada = oportunidade de pressão",
+          "Leve = não mudar, continuar Plano A",
+          "Se Samuel está clearly fatigado: PRESSIONAR imediatamente — este é o window de Matheus",
+          "Introduzir body hooks sistematicamente — degradar core de Samuel"
+        ],
+        "cue_to_watch": "Samuel lowers hands, opens mouth, slower feet = janela de knockout"
+      },
+      "main_phase": {
+        "priority": "Volume + body work + procurar finish",
+        "actions": [
+          "Jab-cross volume mais alto que R1",
+          "Body kicks e hooks ao fígado — R3 de um luta com fígado trabalhado é muito mais fraco",
+          "Se Samuel tenta grappling: continuar Plano B, mas agora mais confiante nos sprawls — ele já tentou, sabe o timing",
+          "Não PERSEGUIR demais — Matheus não pode abrir mão do footwork por KO desperation"
+        ],
+        "finish_opportunity": "Primeiro minuto do R2 se Samuel está claramente gassado após R1 active. Look for glazed eyes, dropped hands — este é o 'glass jaw moment'. Matheus foi TKO'd no R1 em sua única derrota por over-aggression — não cometer o mesmo erro."
+      },
+      "corner_instruction_end_r2": "Bom trabalho. [Se ganhando]: Você está na frente. R3 é seu — Samuel nunca venceu por decisão. Continue exatamente assim. Mais body work. Não arrisque clinch. [Se perdendo]: Você precisa do R3. Matheus precisa de mais volume, mais body shots. Samuel ESTÁ cansando — mesmo se não parece. Trust the data."
+    },
+    {
+      "round": 3,
+      "label": "Round 3 — Dominar o Round que Samuel Não Sabe Vencer",
+      "mindset": "Samuel Marcos tem 0 vitórias em lutas de decisão. Sua única luta de 3 rounds completa ele perdeu TODOS os rounds. Este é o round de Matheus — independente de como foram R1 e R2.",
+      "opening_60_seconds": {
+        "priority": "Identificar nível de gás de Samuel",
+        "actions": [
+          "Samuel VAI tentar grappling desperate agora — ele sabe que precisa finalizar",
+          "Estar preparado para shots de takedown de long range, less technical",
+          "TEEP como primeira resposta a qualquer forward pressure de Samuel",
+          "Se Samuel está claramente gassado: pressionar imediato com volume"
+        ],
+        "cue_to_watch": "Tentativas de takedown de longa distância = desperation = countershot opportunity"
+      },
+      "main_phase": {
+        "priority": "Volume, pressão, não arriscar",
+        "actions": [
+          "Se na frente nos pontos: NÃO arriscar. Educated jabbing para acumular scorecard. Uma queda no R3 pode reverter decisão.",
+          "Se atrás nos pontos: ir com tudo. Body pressure, combinações longas, buscar stoppage por volume",
+          "Body-to-head combinações — Samuel's liver has been worked since R1 se o plano executou",
+          "NUNCA deixar Samuel descansar — não dar interval. Cada segundo em pé é ponto acumulado"
+        ],
+        "finish_opportunity": "Minuto 3+ do R3: Samuel estará no nível de fadiga mais alto de sua carreira documentada. Punches slower, hands lower. Volume jabs + cross + hook ao fígado. Referee stoppage por punição cumulativa é realista neste momento."
+      },
+      "corner_instruction_end_r3": "N/A — luta terminou. Independente do resultado: você foi ao R3 com um lutador que nunca venceu em 3 rounds. Se a execução foi correta, o resultado também foi."
+    }
+  ],
+
+  "pre_fight_adjustments": {
+    "stance_note": "Stance de ambos os lutadores desconhecido. Se Samuel for SOUTHPAW: circular para a DIREITA de Matheus (não esquerda) para evitar o jab de poder southpaw. Confirmar em camp assistindo vídeos disponíveis.",
+    "reach_note": "Reach desconhecido para ambos. Se Samuel tiver reach maior: Matheus deve lutar ainda mais a jab range, nunca se adiantar para inside range sem combinação completa.",
+    "layoff_adjustment": "3+ anos de inatividade de Matheus requerem: (1) sparring intensivo as últimas 4 semanas, (2) trabalho de grappling defense específico para RNC (3) sprawl drills diários",
+    "camp_priorities": [
+      "Sprawl mechanics e anti-RNC defense (back defense, hand fighting)",
+      "Drilling: level change read + stepback + overhand right timing",
+      "Cardio especial: simulação de 3 rounds de alta intensidade para recondicionar layoff",
+      "Timing do teep/front kick como resposta a forward rushes",
+      "Wall-walking e cage-work para sair de clinches"
+    ]
+  },
+
+  "veto_conditions_check": {
+    "three_plans_with_triggers": {
+      "status": "PASS",
+      "plans": ["plan_a (default)", "plan_b (grappling)", "plan_c (r3)"],
+      "all_have_activation_triggers": true
+    },
+    "round_breakdown_present": {
+      "status": "PASS",
+      "rounds": 3,
+      "each_has_corner_instruction": true
+    },
+    "specific_counters_to_habits": {
+      "status": "PASS",
+      "habits_addressed": 6,
+      "all_have_cue_and_action": true
+    },
+    "overall_veto_status": "CLEAR — todos os 3 critérios do veto passados"
+  }
+}

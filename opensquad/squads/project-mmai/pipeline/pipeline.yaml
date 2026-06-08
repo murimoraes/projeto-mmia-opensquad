@@ -1,0 +1,74 @@
+pipeline_name: "MMIA Fight Intelligence Pipeline"
+squad: "project-mmai"
+total_steps: 10
+checkpoints: 2
+
+steps:
+  - step: 1
+    id: "coleta-de-dados"
+    file: "./steps/step-01-coleta-de-dados.md"
+    agent: "the-collector"
+    execution: "subagent"
+    parallel_with: "1b"
+
+  - step: "1b"
+    id: "coleta-lutador-a"
+    file: "./steps/step-01b-coleta-lutador-a.md"
+    agent: "the-scout"
+    execution: "subagent"
+    parallel_with: "1"
+
+  - step: 2
+    id: "analise-biomecanica"
+    file: "./steps/step-02-analise-biomecanica.md"
+    agent: "the-biomechanical"
+    execution: "subagent"
+    depends_on: ["1", "1b"]
+
+  - step: 3
+    id: "analise-de-metricas"
+    file: "./steps/step-03-analise-de-metricas.md"
+    agent: "the-metric"
+    execution: "subagent"
+    depends_on: ["1", "1b"]
+
+  - step: 4
+    id: "checkpoint-analise"
+    file: "./steps/step-04-checkpoint-analise.md"
+    type: "checkpoint"
+    depends_on: ["2", "3"]
+
+  - step: 5
+    id: "criacao-do-gameplan"
+    file: "./steps/step-05-criacao-do-gameplan.md"
+    agent: "the-gameplan"
+    execution: "inline"
+    depends_on: ["4"]
+
+  - step: 6
+    id: "simulacao-de-combate"
+    file: "./steps/step-06-simulacao.md"
+    agent: "the-simulator"
+    execution: "subagent"
+    depends_on: ["5"]
+
+  - step: 7
+    id: "geracao-do-script-python"
+    file: "./steps/step-06-geracao-do-script-python.md"
+    agent: "the-biomechanical"
+    execution: "subagent"
+    depends_on: ["5"]
+    parallel_with: "6"
+
+  - step: 8
+    id: "checkpoint-gameplan"
+    file: "./steps/step-07-checkpoint-gameplan.md"
+    type: "checkpoint"
+    depends_on: ["6", "7"]
+
+  - step: 9
+    id: "sintese-final"
+    file: "./steps/step-08-sintese-final.md"
+    agent: "the-review"
+    execution: "inline"
+    depends_on: ["8"]

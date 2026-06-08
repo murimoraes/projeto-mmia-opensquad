@@ -1,0 +1,82 @@
+squad_code: "project-mmai"
+purpose: >
+  Coletar materiais de lutadores de MMA (vídeos, estatísticas e dados de todas as
+  fontes disponíveis), analisar com visão computacional via Python, e elaborar
+  gameplans estratégicos personalizados (lutador vs. oponente) com análise
+  biomecânica de precisão profissional.
+domain: "mixed"
+
+company:
+  name: "MMIA — MMA Intelligence Analysis"
+  tone: "Técnico, analítico, direto e estratégico"
+  products: "Análise de lutas de MMA, gameplans estratégicos, scripts Python para visão computacional"
+
+language: "Português (Brasil)"
+
+context:
+  data_sources: >
+    YouTube/redes sociais (highlights, lutas completas), sites de estatísticas
+    (UFC Stats, Sherdog, Tapology), upload manual de arquivos pelo usuário —
+    todas as fontes combinadas para máxima cobertura
+  aspects_analyzed: >
+    Striking (padrões de golpes, combinações, defesa), grappling (takedowns,
+    clínch, solo, submissões), movimento e posicionamento (footwork, ângulos,
+    pressão vs recuo), condicionamento e ritmo por round
+  decisions: >
+    Ajudar um lutador a explorar seus pontos fortes contra as fraquezas
+    específicas de um oponente. Análise biomecânica quantitativa de nível
+    profissional — sem afirmações vagas, tudo baseado em métricas.
+  output_format: >
+    Pacote completo: documento estratégico de gameplan (markdown),
+    script Python funcional com análise e visualizações,
+    resumo executivo pré-luta de 1 página
+
+architecture:
+  pattern: "Orquestrador central → 3 sub-agentes especializados → Síntese + Output"
+  agents:
+    - id: "orchestrator"
+      name: "Orquestrador"
+      role: >
+        Agente central de coordenação. Recebe dados brutos, delega para os
+        especialistas, cross-valida os outputs, sinaliza conflitos e sintetiza
+        o relatório final. Nunca realiza análise direta.
+    - id: "fight-pattern-agent"
+      name: "Analista de Padrões"
+      role: >
+        Skeleton tracking 21 pontos (MediaPipe), classificação de golpes,
+        eficiência de footwork, detecção de sequências/combinações, hábitos
+        técnicos, tendências e marcadores de fadiga. Output sempre em JSON.
+    - id: "fighter-metrics-agent"
+      name: "Analista de Métricas"
+      role: >
+        Análise de performance: cardio/VO2 estimado, potência por round,
+        proficiência técnica por dimensão, comparação de matchup, modelo de
+        projeção de fadiga round-a-round, janelas de risco. Output sempre em JSON.
+    - id: "gameplan-agent"
+      name: "Estrategista"
+      role: >
+        Síntese estratégica baseada nos dados dos outros agentes: gameplan
+        primário, planos de contingência, breakdown por round, contadores
+        específicos aos hábitos do oponente, probabilidades de vitória por
+        cenário. Output sempre em JSON.
+
+pipeline_stages:
+  - stage: "Coleta"
+    description: "Busca e download de vídeos, estatísticas e dados dos lutadores"
+  - stage: "Análise de Padrões"
+    description: "Fight Pattern Agent processa vídeos e gera análise biomecânica"
+  - stage: "Análise de Métricas"
+    description: "Fighter Metrics Agent processa estatísticas e gera perfil de performance"
+  - stage: "Gameplan"
+    description: "Gameplan Agent sintetiza ambas as análises e gera estratégia"
+  - stage: "Síntese Final"
+    description: "Orquestrador valida, cross-valida e gera pacote de entregáveis completo"
+
+tools_needed:
+  - web_search
+  - web_fetch
+
+investigation:
+  enabled: false
+
+target_formats: []

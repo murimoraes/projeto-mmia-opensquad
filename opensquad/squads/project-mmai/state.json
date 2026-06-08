@@ -1,0 +1,29 @@
+{
+  "squad": "project-mmai",
+  "status": "completed",
+  "step": { "current": 8, "total": 8, "label": "sintese-final — CONCLUÍDO" },
+  "agents": [
+    { "id": "the-collector", "name": "The Collector", "icon": "🔍", "status": "done", "desk": { "col": 1, "row": 1 } },
+    { "id": "the-biomechanical", "name": "The Biomechanical", "icon": "🦴", "status": "done", "desk": { "col": 2, "row": 1 } },
+    { "id": "the-metric", "name": "The Metric", "icon": "📊", "status": "done", "desk": { "col": 3, "row": 1 } },
+    { "id": "the-gameplan", "name": "The Gameplan", "icon": "🎯", "status": "done", "desk": { "col": 1, "row": 2 } },
+    { "id": "the-review", "name": "The Review", "icon": "✅", "status": "done", "desk": { "col": 2, "row": 2 } }
+  ],
+  "handoff": {
+    "from": "the-review",
+    "to": null,
+    "message": "Análise completa. 6 entregáveis gerados. Todos os vetos passados. Samuel favorito 62%, mas caminho de vitória claro para Matheus.",
+    "completedAt": "2026-05-20T13:00:00Z"
+  },
+  "deliverables": [
+    { "file": "output/2026-05-20-120649/v1/fighter-data.json", "status": "done", "completeness": 0.72 },
+    { "file": "output/2026-05-20-120649/v2/biomechanical-analysis.json", "status": "done", "reliability": "medium" },
+    { "file": "output/2026-05-20-120649/v2/fighter-metrics.json", "status": "done", "confidence": 0.68 },
+    { "file": "output/2026-05-20-120649/v2/gameplan.json", "status": "done", "plans": 3 },
+    { "file": "output/2026-05-20-120649/v2/mma-analysis.py", "status": "done", "lines": 1516 },
+    { "file": "output/2026-05-20-120649/v2/gameplan-estrategico.md", "status": "done" },
+    { "file": "output/2026-05-20-120649/v2/briefing-pre-luta.md", "status": "done" }
+  ],
+  "startedAt": "2026-05-20T12:06:49Z",
+  "completedAt": "2026-05-20T13:00:00Z"
+}

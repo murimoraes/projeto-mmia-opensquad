@@ -1,0 +1,16 @@
+node_modules/
+.env
+*.log
+squads/*/
+!squads/project-mmai/
+_opensquad/_memory/company.md
+_opensquad/_memory/preferences.md
+_opensquad/_browser_profile/
+docs/
+.superpowers/
+temp/
+tests/
+test-results/
+temp/squads/
+.claude/settings.local.json
+dashboards/test-results/

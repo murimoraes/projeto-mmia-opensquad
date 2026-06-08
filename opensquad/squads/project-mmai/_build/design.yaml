@@ -1,0 +1,211 @@
+squad_code: "project-mmai"
+squad_name: "MMIA Fight Intelligence"
+purpose: >
+  Coletar materiais de lutadores de MMA (vídeos, estatísticas e dados), analisar com
+  visão computacional via Python, e elaborar gameplans estratégicos personalizados
+  (lutador vs. oponente) com análise biomecânica de precisão profissional.
+domain: "mixed"
+language: "Português (Brasil)"
+
+agents:
+  - id: "the-collector"
+    name: "The Collector"
+    icon: "🔍"
+    role: "Coletor de Dados e Materiais"
+    description: >
+      Especialista em coleta de dados. Busca e organiza vídeos (YouTube, highlights,
+      lutas completas), estatísticas (UFC Stats, Sherdog, Tapology) e quaisquer outros
+      materiais disponíveis sobre os lutadores. Entrega um pacote de dados estruturado
+      para os agentes analistas.
+    execution_mode: "subagent"
+    tools:
+      - web_search
+      - web_fetch
+    output_format: "json"
+    output_file: "fighter-data.json"
+
+  - id: "the-biomechanical"
+    name: "The Biomechanical"
+    icon: "🦴"
+    role: "Analista de Padrões e Biomecânica"
+    description: >
+      Especialista em análise técnica de vídeo. Analisa striking (padrões de golpes,
+      combinações, defesa), grappling (takedowns, clínch, solo, submissões), movimento
+      e posicionamento (footwork, ângulos, pressão vs recuo). Gera script Python com
+      skeleton tracking 21 pontos (MediaPipe), classificação de golpes, eficiência de
+      footwork, detecção de sequências e marcadores de fadiga.
+    execution_mode: "subagent"
+    tools: []
+    output_format: "json"
+    output_file: "biomechanical-analysis.json"
+
+  - id: "the-metric"
+    name: "The Metric"
+    icon: "📊"
+    role: "Analista de Métricas e Performance"
+    description: >
+      Especialista em análise quantitativa de performance. Processa estatísticas
+      oficiais, calcula Power Index, estima VO2/cardio, analisa proficiência técnica
+      por dimensão (striking, grappling, wrestling, submission), compara o matchup e
+      projeta o modelo de fadiga round-a-round (R1:100%, R2:95-98%, R3:85-92%,
+      R4:70-85%, R5:76%). Identifica janelas de risco e oportunidades por round.
+    execution_mode: "subagent"
+    tools:
+      - web_search
+      - web_fetch
+    output_format: "json"
+    output_file: "fighter-metrics.json"
+
+  - id: "the-gameplan"
+    name: "The Gameplan"
+    icon: "🎯"
+    role: "Estrategista e Arquiteto do Gameplan"
+    description: >
+      Especialista em síntese estratégica. Consome os outputs de The Biomechanical e
+      The Metric para criar: gameplan primário (plano A), planos de contingência (planos
+      B e C), breakdown tático por round, contadores específicos aos hábitos do oponente,
+      probabilidades de vitória por cenário. Gera o documento estratégico completo e o
+      resumo executivo pré-luta.
+    execution_mode: "inline"
+    tools: []
+    output_format: "json"
+    output_file: "gameplan.json"
+
+  - id: "the-review"
+    name: "The Review"
+    icon: "✅"
+    role: "Revisor Final e Orquestrador de Síntese"
+    description: >
+      Especialista em controle de qualidade e síntese final. Cross-valida os outputs de
+      todos os agentes, verifica consistências e conflitos, consolida os entregáveis
+      finais: gameplan-estrategico.md (documento estratégico completo), mma-analysis.py
+      (script Python funcional), briefing-pre-luta.md (resumo executivo 1 página).
+    execution_mode: "inline"
+    tools: []
+    output_format: "markdown"
+    output_files:
+      - "gameplan-estrategico.md"
+      - "mma-analysis.py"
+      - "briefing-pre-luta.md"
+
+pipeline:
+  - step: 1
+    id: "coleta-de-dados"
+    name: "Coleta de Dados"
+    agent: "the-collector"
+    description: >
+      Receber os nomes do lutador e oponente, buscar vídeos no YouTube, estatísticas
+      em UFC Stats/Sherdog/Tapology, e organizar todos os materiais encontrados.
+    output: "fighter-data.json"
+    checkpoint: false
+
+  - step: 2
+    id: "analise-biomecanica"
+    name: "Análise Biomecânica"
+    agent: "the-biomechanical"
+    description: >
+      Analisar os padrões técnicos do lutador e oponente com base nos vídeos e dados
+      coletados. Gerar script Python com MediaPipe skeleton tracking, classificação de
+      golpes, análise de footwork e marcadores de fadiga.
+    input: "fighter-data.json"
+    output: "biomechanical-analysis.json"
+    checkpoint: false
+
+  - step: 3
+    id: "analise-de-metricas"
+    name: "Análise de Métricas"
+    agent: "the-metric"
+    description: >
+      Processar estatísticas oficiais, calcular Power Index, estimar capacidade física,
+      projetar modelo de fadiga round-a-round e identificar janelas de risco.
+    input: "fighter-data.json"
+    output: "fighter-metrics.json"
+    checkpoint: false
+
+  - step: 4
+    id: "checkpoint-analise"
+    name: "Checkpoint — Validação das Análises"
+    agent: "the-review"
+    description: >
+      Revisar os outputs de The Biomechanical e The Metric. Verificar consistência,
+      completude e qualidade dos dados antes de prosseguir para o gameplan.
+    input:
+      - "biomechanical-analysis.json"
+      - "fighter-metrics.json"
+    checkpoint: true
+    checkpoint_message: >
+      As análises biomecânica e de métricas estão prontas. Deseja revisar os dados
+      antes de gerar o gameplan?
+
+  - step: 5
+    id: "criacao-do-gameplan"
+    name: "Criação do Gameplan"
+    agent: "the-gameplan"
+    description: >
+      Sintetizar os dados das análises para criar gameplan primário, planos de
+      contingência, breakdown por round e contadores específicos.
+    input:
+      - "biomechanical-analysis.json"
+      - "fighter-metrics.json"
+    output: "gameplan.json"
+    checkpoint: false
+
+  - step: 6
+    id: "geracao-do-script-python"
+    name: "Geração do Script Python"
+    agent: "the-biomechanical"
+    description: >
+      Gerar o script Python completo e funcional `mma-analysis.py` com todas as
+      análises implementadas: skeleton tracking MediaPipe, classificação de golpes,
+      cálculo de Power Index, modelo de fadiga e visualizações.
+    input:
+      - "biomechanical-analysis.json"
+      - "fighter-metrics.json"
+    output: "mma-analysis.py"
+    checkpoint: false
+
+  - step: 7
+    id: "checkpoint-gameplan"
+    name: "Checkpoint — Validação do Gameplan"
+    agent: "the-review"
+    description: >
+      Revisar o gameplan gerado. Verificar coerência estratégica, completude dos
+      planos de contingência e qualidade das recomendações antes da síntese final.
+    input: "gameplan.json"
+    checkpoint: true
+    checkpoint_message: >
+      O gameplan está pronto para revisão. Deseja ajustar algum aspecto estratégico
+      antes de gerar os entregáveis finais?
+
+  - step: 8
+    id: "sintese-final"
+    name: "Síntese Final — Entregáveis"
+    agent: "the-review"
+    description: >
+      Consolidar todos os dados em 3 entregáveis finais: documento estratégico de
+      gameplan (gameplan-estrategico.md), script Python funcional (mma-analysis.py),
+      resumo executivo pré-luta de 1 página (briefing-pre-luta.md).
+    input:
+      - "biomechanical-analysis.json"
+      - "fighter-metrics.json"
+      - "gameplan.json"
+      - "mma-analysis.py"
+    output:
+      - "gameplan-estrategico.md"
+      - "briefing-pre-luta.md"
+    checkpoint: false
+
+deliverables:
+  - file: "gameplan-estrategico.md"
+    description: "Documento estratégico completo com gameplan, planos de contingência e breakdown por round"
+  - file: "mma-analysis.py"
+    description: "Script Python funcional com MediaPipe skeleton tracking, análise biomecânica e visualizações"
+  - file: "briefing-pre-luta.md"
+    description: "Resumo executivo pré-luta de 1 página com os pontos-chave da estratégia"
+
+skills_required:
+  - web_search
+  - web_fetch
+
+checkpoints: 2
+total_steps: 8

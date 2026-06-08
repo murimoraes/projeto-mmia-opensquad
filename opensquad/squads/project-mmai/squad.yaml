@@ -1,0 +1,51 @@
+squad_code: "project-mmai"
+squad_name: "MMIA Fight Intelligence"
+description: >
+  Coleta materiais de lutadores de MMA (vídeos, estatísticas de todas as fontes
+  disponíveis), analisa com visão computacional via Python, e elabora gameplans
+  estratégicos personalizados com análise biomecânica de precisão profissional.
+language: "Português (Brasil)"
+domain: "mixed"
+version: "1.1.0"
+
+agents:
+  - id: "the-collector"
+    file: "./agents/the-collector.agent.md"
+  - id: "the-scout"
+    file: "./agents/the-scout.agent.md"
+  - id: "the-biomechanical"
+    file: "./agents/the-biomechanical.agent.md"
+  - id: "the-metric"
+    file: "./agents/the-metric.agent.md"
+  - id: "the-gameplan"
+    file: "./agents/the-gameplan.agent.md"
+  - id: "the-simulator"
+    file: "./agents/the-simulator.agent.md"
+  - id: "the-review"
+    file: "./agents/the-review.agent.md"
+
+pipeline:
+  file: "./pipeline/pipeline.yaml"
+
+skills: []
+
+native_tools:
+  - web_search
+  - web_fetch
+
+data:
+  - pipeline/data/research-brief.md
+  - pipeline/data/domain-framework.md
+  - pipeline/data/quality-criteria.md
+  - pipeline/data/output-examples.md
+  - pipeline/data/anti-patterns.md
+
+deliverables:
+  - file: "gameplan-estrategico.md"
+    description: "Documento estratégico completo com gameplan, contingências e breakdown por round"
+  - file: "mma-analysis.py"
+    description: "Script Python funcional com MediaPipe, análise biomecânica e visualizações"
+  - file: "briefing-pre-luta.md"
+    description: "Resumo executivo pré-luta de 1 página"
+  - file: "simulation-report.md"
+    description: "Relatório pós-simulação com 100 iterações — tendências e insights de combate"
